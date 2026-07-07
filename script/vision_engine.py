@@ -46,6 +46,15 @@ _PALETTE_BGR = np.array([
     [200, 200, 30],
 ], dtype=np.uint8)
 
+# 높이포인트 전용 색상 (BGR Yellow)
+_HEIGHT_COLOR_BGR = (0, 255, 255)
+
+# Z/높이포인트 실측용 이웃 패턴 (중심+상하좌우 5포인트)
+_Z_NEIGHBOR_OFFSETS = [(0, 0), (-1, 0), (1, 0), (0, -1), (0, 1)]
+
+# 높이포인트: 픽포인트에서 Y 방향 오프셋 (mm)
+HEIGHT_POINT_OFFSET_Y_MM = 15.0
+
 
 class VisionEngine(QThread):
     """비전 파이프라인 전담 스레드.
@@ -254,14 +263,47 @@ class VisionEngine(QThread):
             T, fit, rmse, flipped = icp_res
             pose = self._transform_to_pose(T)
             pick = self._compute_pick_point(T, cfg)
-            final_list.append((r, {
-                "icp_fitness": fit, "icp_rmse_m": rmse,
-                "was_flipped": flipped,
-                "pose": pose, "pick_point": pick,
-            }))
+
+            # bbox 중심 픽셀 — 크로스헤어 위치 (원본 유지)
             cx = float((r.bbox[0] + r.bbox[2]) / 2)
             cy = float((r.bbox[1] + r.bbox[3]) / 2)
-            picks_2d.append((cx, cy, pick, fit, r.bbox))
+
+            # ── Z 실측 재계산: bbox 중심 픽셀 주변 5포인트 median ────
+            # cx, cy 는 물체 중심이므로 organized PCD 역탐색 없이 바로 사용
+            z_robust = self._robust_z_at_pixel(
+                int(cx), int(cy), pcd_org, valid_mask
+            )
+            if z_robust is not None:
+                pick["position_mm"][2] = round(z_robust, 3)
+            ppos = pick["position_mm"]
+
+            # ── 높이포인트: 픽포인트 Y+15mm, Z 동일 방식 ────────────
+            # 높이포인트 XY → organized PCD 역탐색 → 해당 픽셀의 Z median
+            height_point = self._compute_height_point(
+                ppos, pcd_org, valid_mask,
+                fallback_px=(int(cx), int(cy))
+            )
+
+            final_list.append((r, {
+                "icp_fitness":  fit,
+                "icp_rmse_m":   rmse,
+                "was_flipped":  flipped,
+                "pose":         pose,
+                "pick_point":   pick,
+                "height_point": height_point,
+            }))
+
+            # 높이포인트 오버레이용 픽셀
+            # organized PCD는 픽셀↔3D 1:1 대응이므로:
+            # bbox 중심 픽셀(cx,cy)에서 organized PCD를 따라
+            # Y+15mm에 해당하는 행 방향으로 스캔해 가장 가까운 픽셀을 찾는다.
+            hp_px = self._find_height_pixel(
+                int(cx), int(cy),
+                HEIGHT_POINT_OFFSET_Y_MM,
+                pcd_org, valid_mask
+            )
+            picks_2d.append((cx, cy, pick, fit, r.bbox,
+                             hp_px[0], hp_px[1], height_point))
 
         overlay_f = (
             self._draw_picks_on_overlay(overlay, picks_2d, cv2)
@@ -303,6 +345,7 @@ class VisionEngine(QThread):
             "icp_fitness":  info["icp_fitness"],
             "class_name":   r.class_name,
             "score":        r.score,
+            "height_point": info["height_point"],
         } for r, info in final_list]
 
         best = picks[0]["position_mm"]
@@ -578,18 +621,36 @@ class VisionEngine(QThread):
 
     @staticmethod
     def _draw_picks_on_overlay(image_bgr, picks_2d, cv2):
+        """picks_2d: (px, py, pick, fit, bbox, hp_px_x, hp_px_y, height_point)"""
         out = image_bgr.copy()
         H, W = out.shape[:2]
-        for i, (px, py, pick, fit, bbox) in enumerate(picks_2d):
+        font, scale, thick = cv2.FONT_HERSHEY_SIMPLEX, 0.45, 1
+
+        for i, item in enumerate(picks_2d):
+            px, py, pick, fit, bbox, hp_x, hp_y, height_point = item
             color = tuple(int(c) for c in _PALETTE_BGR[i % len(_PALETTE_BGR)])
             pp    = pick["position_mm"]
-            cv2.drawMarker(
-                out, (int(px), int(py)), color,
-                cv2.MARKER_CROSS, 24, 2, cv2.LINE_AA,
-            )
+
+            # 픽포인트 크로스헤어 (팔레트 색, 24px / 2px)
+            cv2.drawMarker(out, (int(px), int(py)), color,
+                           cv2.MARKER_CROSS, 24, 2, cv2.LINE_AA)
+
+            # 높이포인트 크로스헤어 (노란색, 12px / 1px)
+            cv2.drawMarker(out, (int(hp_x), int(hp_y)), _HEIGHT_COLOR_BGR,
+                           cv2.MARKER_CROSS, 12, 1, cv2.LINE_AA)
+
+            # 높이포인트 Z 레이블
+            hz = height_point["position_mm"][2]
+            h_label = f"H:{hz:+.1f}"
+            (hl_w, hl_h), _ = cv2.getTextSize(h_label, font, 0.38, 1)
+            hx = max(int(hp_x) - hl_w // 2, 0)
+            hy = max(int(hp_y) - 8, hl_h + 2)
+            cv2.putText(out, h_label, (hx, hy),
+                        font, 0.38, _HEIGHT_COLOR_BGR, 1, cv2.LINE_AA)
+
+            # 픽포인트 정보 박스
             line1 = f"#{i}  ({pp[0]:.1f}, {pp[1]:.1f}, {pp[2]:.1f}) mm"
             line2 = f"ICP fit: {fit:.3f}"
-            font, scale, thick = cv2.FONT_HERSHEY_SIMPLEX, 0.45, 1
             (w1, h1), _ = cv2.getTextSize(line1, font, scale, thick)
             (w2, h2), _ = cv2.getTextSize(line2, font, scale, thick)
             box_w = max(w1, w2) + 8
@@ -607,6 +668,118 @@ class VisionEngine(QThread):
             cv2.putText(out, line2, (tx + 2, ty + h1 + h2 + 8),
                         font, scale, (200, 200, 200), thick, cv2.LINE_AA)
         return out
+
+    # ── Z / 높이포인트 실측 헬퍼 ─────────────────────────────────
+
+    @staticmethod
+    def _robust_z_at_pixel(ix: int, iy: int,
+                           pcd_org: np.ndarray,
+                           valid_mask: np.ndarray) -> float | None:
+        """픽셀 (ix, iy) 주변 5포인트의 유효 Z 중앙값.
+
+        bbox 중심처럼 이미 픽셀 좌표를 알고 있을 때 사용.
+        이웃이 전부 invalid이면 None 반환.
+        """
+        H, W = pcd_org.shape[:2]
+        ix = min(max(ix, 0), W - 1)
+        iy = min(max(iy, 0), H - 1)
+        zs = []
+        for dx, dy in _Z_NEIGHBOR_OFFSETS:
+            nx, ny = ix + dx, iy + dy
+            if 0 <= nx < W and 0 <= ny < H and valid_mask[ny, nx]:
+                zs.append(float(pcd_org[ny, nx, 2]))
+        return float(np.median(zs)) if zs else None
+
+    @staticmethod
+    def _xy_to_pixel(pos_mm: list, pcd_org: np.ndarray,
+                     valid_mask: np.ndarray,
+                     fallback_px: tuple) -> tuple[int, int]:
+        """3D XYZ(mm) → organized PCD 역탐색 → 픽셀 (col, row).
+
+        가장 가까운 valid 픽셀을 찾되, 50mm 초과이면 fallback_px 반환.
+        높이포인트처럼 물체 중심과 다소 떨어진 위치를 찾을 때 사용.
+        """
+        target = np.array(pos_mm[:3], dtype=np.float32)
+        vr, vc = np.where(valid_mask)
+        if len(vr) == 0:
+            return fallback_px
+        pts  = pcd_org[vr, vc]
+        dist = ((pts - target) ** 2).sum(axis=1)
+        idx  = int(np.argmin(dist))
+        if dist[idx] > 50.0 ** 2:
+            return fallback_px
+        return int(vc[idx]), int(vr[idx])   # (col=x, row=y)
+
+    @staticmethod
+    def _compute_height_point(pick_mm: list, pcd_org: np.ndarray,
+                              valid_mask: np.ndarray,
+                              fallback_px: tuple) -> dict:
+        """높이 측정용 보조포인트.
+
+        픽포인트 Y+15mm 위치를 organized PCD에서 역탐색하고
+        그 픽셀 주변 5포인트 Z 중앙값을 산출한다.
+        이웃이 전부 invalid이면 픽포인트 Z로 폴백.
+        """
+        target_x = pick_mm[0]
+        target_y = pick_mm[1] + HEIGHT_POINT_OFFSET_Y_MM
+        approx_z = pick_mm[2]
+
+        # 높이포인트 XY 위치 픽셀 역탐색
+        hp_px = VisionEngine._xy_to_pixel(
+            [target_x, target_y, approx_z], pcd_org, valid_mask, fallback_px
+        )
+        # 그 픽셀의 Z median
+        z_robust = VisionEngine._robust_z_at_pixel(
+            hp_px[0], hp_px[1], pcd_org, valid_mask
+        )
+        final_z     = approx_z if z_robust is None else z_robust
+        return {
+            "position_mm":   [round(target_x, 3), round(target_y, 3),
+                               round(final_z, 3)],
+            "z_neighbor_count": 0 if z_robust is None else 5,
+            "z_is_fallback": z_robust is None,
+        }
+
+    @staticmethod
+    def _find_height_pixel(cx: int, cy: int,
+                           offset_y_mm: float,
+                           pcd_org: np.ndarray,
+                           valid_mask: np.ndarray) -> tuple[int, int]:
+        """높이포인트의 오버레이 픽셀 좌표를 구한다.
+
+        organized PCD는 픽셀(row, col) ↔ 3D(X,Y,Z)가 1:1 대응이다.
+        bbox 중심 픽셀 (cx, cy)에서 출발해 같은 열(col=cx)을 따라
+        위아래 행을 탐색하면서 Y 좌표가 (픽포인트_Y + offset_y_mm)에
+        가장 가까운 valid 픽셀을 반환한다.
+
+        탐색 실패(valid 픽셀 없음)면 (cx, cy) 그대로 반환.
+        """
+        H, W = pcd_org.shape[:2]
+        cx = min(max(cx, 0), W - 1)
+        cy = min(max(cy, 0), H - 1)
+
+        # 기준: 픽포인트 픽셀의 3D Y 좌표
+        ref_y_mm = float(pcd_org[cy, cx, 1]) if valid_mask[cy, cx] else None
+        if ref_y_mm is None:
+            # cy 열에서 가장 가까운 valid row 탐색
+            col_valid = np.where(valid_mask[:, cx])[0]
+            if len(col_valid) == 0:
+                return (cx, cy)
+            nearest_row = col_valid[np.argmin(np.abs(col_valid - cy))]
+            ref_y_mm = float(pcd_org[nearest_row, cx, 1])
+
+        target_y_mm = ref_y_mm + offset_y_mm
+
+        # cx 열(column) 전체에서 target_y_mm에 가장 가까운 valid row를 찾는다
+        col_valid_rows = np.where(valid_mask[:, cx])[0]
+        if len(col_valid_rows) == 0:
+            return (cx, cy)
+
+        y_vals = pcd_org[col_valid_rows, cx, 1]          # 해당 열의 Y값들
+        diffs  = np.abs(y_vals - target_y_mm)
+        best_row = int(col_valid_rows[np.argmin(diffs)])
+
+        return (cx, best_row)
 
     # ── 내부 로그 ─────────────────────────────────────────────────
 

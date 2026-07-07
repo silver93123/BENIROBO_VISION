@@ -6624,3 +6624,776 @@
 [07/07 22:20:29.734598][info][142089][ObLibuvcDevicePort.cpp:87] uvc_close done.
 [07/07 22:20:29.734599][info][142089][ObLibuvcDevicePort.cpp:88] ~ObLibuvcDevicePort done
 [07/07 22:20:30.508424][warning][142405][Pipeline.cpp:324] [CL8L56301JF] Output frameset queue is full, drop oldest frameset! [**98 logs in 4683ms, last: 22:20:29.082579**]
+[07/07 22:25:59.860726][info][142745][LinuxUsbPal.cpp:334] Create PollingDeviceWatcher!
+[07/07 22:25:59.860746][info][142745][DeviceManager.cpp:25] Current found device(s): (1)
+[07/07 22:25:59.860748][info][142745][DeviceManager.cpp:34] 	- Name: FemtoBolt, PID: 0x066b, SN/ID: CL8L56301JF, Connection: USB3.1
+[07/07 22:25:59.860750][info][142745][DeviceManager.cpp:405] Enable net device enumeration: true
+[07/07 22:26:00.863453][info][142745][DeviceManager.cpp:25] Current device(s) list: (1)
+[07/07 22:26:00.863460][info][142745][DeviceManager.cpp:34] 	- Name: FemtoBolt, PID: 0x066b, SN/ID: CL8L56301JF, Connection: USB3.1
+[07/07 22:26:01.208118][info][142745][DeviceManager.cpp:199] Device created successfully! Name: Femto Bolt, PID: 0x066b, SN/ID: CL8L56301JF FW: 1.1.3
+[07/07 22:26:01.208130][info][142745][Pipeline.cpp:54] [CL8L56301JF] Pipeline created with device: {name: Femto Bolt, sn: CL8L56301JF}, @0x61FFEA11DE40
+[07/07 22:26:01.208631][info][142745][RawPhaseStreamer.cpp:482] Succeed to load depth engine plugin
+[07/07 22:26:07.262740][info][142919][RawPhaseStreamer.cpp:512] initNvramData: metadataHeader.size: 0, metadataHeader.width: 0, metadataHeader.height: 0
+[07/07 22:26:07.262819][info][142919][RawPhaseStreamer.cpp:512] initNvramData: metadataHeader.size: 0, metadataHeader.width: 0, metadataHeader.height: 0
+[07/07 22:26:07.263229][info][142919][RawPhaseStreamer.cpp:512] initNvramData: metadataHeader.size: 0, metadataHeader.width: 0, metadataHeader.height: 0
+[07/07 22:26:07.264861][error][142919][RawPhaseStreamer.cpp:504] Frame data size error: 786480
+[07/07 22:26:07.267118][info][142919][RawPhaseStreamer.cpp:512] initNvramData: metadataHeader.size: 486496, metadataHeader.width: 0, metadataHeader.height: 0
+[07/07 22:26:07.681755][info][142745][Pipeline.cpp:228] [CL8L56301JF] Check and set config done!
+[07/07 22:26:07.681766][info][142745][Pipeline.cpp:266] [CL8L56301JF] Try to start streams!
+[07/07 22:26:07.681772][info][142745][VideoSensor.cpp:58] [CL8L56301JF] Try to start stream: {type: Depth, format: Y16, width: 640, height: 576, fps: 30}
+[07/07 22:26:07.681778][info][142745][SensorBase.cpp:210] [CL8L56301JF] Stream state changed from STOPPED to STARTING@Depth
+[07/07 22:26:07.681780][info][142745][VideoSensor.cpp:127] [CL8L56301JF] Start backend stream: {type: Depth, format: Y16, width: 640, height: 576, fps: 30}
+[07/07 22:26:07.762347][info][142745][VideoSensor.cpp:58] [CL8L56301JF] Try to start stream: {type: IR, format: Y16, width: 640, height: 576, fps: 30}
+[07/07 22:26:07.762350][info][142745][SensorBase.cpp:210] [CL8L56301JF] Stream state changed from STOPPED to STARTING@IR
+[07/07 22:26:07.762352][info][142745][VideoSensor.cpp:127] [CL8L56301JF] Start backend stream: {type: IR, format: Y16, width: 640, height: 576, fps: 30}
+[07/07 22:26:07.762353][info][142745][Pipeline.cpp:293] [CL8L56301JF] Start streams done!
+[07/07 22:26:07.762354][info][142745][Pipeline.cpp:250] [CL8L56301JF] Pipeline start done!
+[07/07 22:26:09.762494][warning][142745][Pipeline.cpp:335] [CL8L56301JF] Wait for frame timeout, you can try to increase the wait time! current timeout=2000
+[07/07 22:26:13.762690][warning][142745][Pipeline.cpp:335] [CL8L56301JF] Wait for frame timeout, you can try to increase the wait time! current timeout=2000 [**2 logs in 4000ms**]
+[07/07 22:26:13.788734][error][142940][RawPhaseStreamer.cpp:267] Frame data size error: rawFrameSize: 18446744073456591432, frameDataSize: 2341656, nRows: 19026
+[07/07 22:26:13.830055][info][142940][SensorBase.cpp:210] [CL8L56301JF] Stream state changed from STARTING to STREAMING@IR
+[07/07 22:26:13.830257][info][142940][SensorBase.cpp:210] [CL8L56301JF] Stream state changed from STARTING to STREAMING@Depth
+[07/07 22:26:13.847126][warning][142940][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: TimestampAnomalyDetector.cpp(63)
+ - msg: Timestamp anomaly detected, timestamp: 456168585172, cacheTimestamp: 456162873499 ,currentDiff: 5711673, maxValidTimestampDiff: 5000000
+ - type: UNKNOWN
+ - status: 101
+[07/07 22:26:13.847252][warning][142940][SensorBase.cpp:432] [CL8L56301JF] Execute failure! A libobsensor_exception has occurred!
+ - where: SensorBase.cpp(432):outputFrame
+ - msg: Timestamp anomaly detected, timestamp: 456168585172, cacheTimestamp: 456162873499 ,currentDiff: 5711673, maxValidTimestampDiff: 5000000
+ - type: N11libobsensor21recoverable_exceptionE
+ - status: 101
+[07/07 22:26:13.847257][error][142940][SensorBase.cpp:432] [CL8L56301JF] Timestamp anomaly detected, frame: 456168585172, sensor: IR
+[07/07 22:26:13.847405][warning][142940][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: TimestampAnomalyDetector.cpp(63)
+ - msg: Timestamp anomaly detected, timestamp: 456168585172, cacheTimestamp: 456162873499 ,currentDiff: 5711673, maxValidTimestampDiff: 5000000
+ - type: UNKNOWN
+ - status: 101
+[07/07 22:26:13.847414][warning][142940][SensorBase.cpp:432] [CL8L56301JF] Execute failure! A libobsensor_exception has occurred!
+ - where: SensorBase.cpp(432):outputFrame
+ - msg: Timestamp anomaly detected, timestamp: 456168585172, cacheTimestamp: 456162873499 ,currentDiff: 5711673, maxValidTimestampDiff: 5000000
+ - type: N11libobsensor21recoverable_exceptionE
+ - status: 101
+[07/07 22:26:13.847416][error][142940][SensorBase.cpp:432] [CL8L56301JF] Timestamp anomaly detected, frame: 456168585172, sensor: Depth
+[07/07 22:26:14.196976][warning][142963][Pipeline.cpp:324] [CL8L56301JF] Output frameset queue is full, drop oldest frameset!
+[07/07 22:26:17.217955][warning][142963][Pipeline.cpp:324] [CL8L56301JF] Output frameset queue is full, drop oldest frameset! [**91 logs in 3020ms**]
+[07/07 22:26:18.844812][info][142940][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.907278fps
+[07/07 22:26:18.844844][info][142940][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.907278fps
+[07/07 22:26:18.844865][info][142962][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.707878fps
+[07/07 22:26:18.844890][info][142963][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.707878fps
+[07/07 22:26:23.228060][warning][142963][Pipeline.cpp:324] [CL8L56301JF] Output frameset queue is full, drop oldest frameset! [**180 logs in 6010ms**]
+[07/07 22:26:23.858788][info][142940][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.115677fps
+[07/07 22:26:23.858812][info][142940][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.115677fps
+[07/07 22:26:23.858829][info][142962][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.115677fps
+[07/07 22:26:23.858856][info][142963][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.115677fps
+[07/07 22:26:28.873542][info][142940][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.115677fps
+[07/07 22:26:28.873581][info][142962][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.115677fps
+[07/07 22:26:28.873584][info][142940][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.115677fps
+[07/07 22:26:28.873612][info][142963][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.115677fps
+[07/07 22:26:33.887318][info][142940][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.115677fps
+[07/07 22:26:33.887348][info][142962][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.115677fps
+[07/07 22:26:33.887354][info][142940][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.115677fps
+[07/07 22:26:33.887369][info][142963][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.115677fps
+[07/07 22:26:35.248568][warning][142963][Pipeline.cpp:324] [CL8L56301JF] Output frameset queue is full, drop oldest frameset! [**359 logs in 12020ms**]
+[07/07 22:26:38.899948][info][142940][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.121683fps
+[07/07 22:26:38.899995][info][142940][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.121683fps
+[07/07 22:26:38.899996][info][142962][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.121683fps
+[07/07 22:26:38.900021][info][142963][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.121683fps
+[07/07 22:26:43.914389][info][142940][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.115677fps
+[07/07 22:26:43.914431][info][142940][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.115677fps
+[07/07 22:26:43.914437][info][142962][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.115677fps
+[07/07 22:26:43.914449][info][142963][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.115677fps
+[07/07 22:26:48.932552][info][142940][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.091669fps
+[07/07 22:26:48.932584][info][142940][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.091669fps
+[07/07 22:26:48.932605][info][142962][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.091669fps
+[07/07 22:26:48.932612][info][142963][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.091669fps
+[07/07 22:26:53.946254][info][142940][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.115677fps
+[07/07 22:26:53.946285][info][142962][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.115677fps
+[07/07 22:26:53.946295][info][142940][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.115677fps
+[07/07 22:26:53.946308][info][142963][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.115677fps
+[07/07 22:26:58.960136][info][142940][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.115677fps
+[07/07 22:26:58.960186][info][142940][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.115677fps
+[07/07 22:26:58.960189][info][142962][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.115677fps
+[07/07 22:26:58.960203][info][142963][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.115677fps
+[07/07 22:26:59.258935][warning][142963][Pipeline.cpp:324] [CL8L56301JF] Output frameset queue is full, drop oldest frameset! [**723 logs in 24010ms**]
+[07/07 22:27:03.973565][info][142940][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.121683fps
+[07/07 22:27:03.973606][info][142940][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.121683fps
+[07/07 22:27:03.973615][info][142962][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.121683fps
+[07/07 22:27:03.973629][info][142963][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.121683fps
+[07/07 22:27:08.982861][info][142940][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.139719fps
+[07/07 22:27:08.982902][info][142940][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.139719fps
+[07/07 22:27:08.982907][info][142962][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.139719fps
+[07/07 22:27:08.982924][info][142963][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.139719fps
+[07/07 22:27:13.996593][info][142940][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.121683fps
+[07/07 22:27:13.996640][info][142940][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.121683fps
+[07/07 22:27:13.996651][info][142962][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.121683fps
+[07/07 22:27:13.996698][info][142963][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.115677fps
+[07/07 22:27:19.009410][info][142940][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.121683fps
+[07/07 22:27:19.009435][info][142962][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.121683fps
+[07/07 22:27:19.009443][info][142940][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.121683fps
+[07/07 22:27:19.009480][info][142963][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.127693fps
+[07/07 22:27:24.024623][info][142940][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.109673fps
+[07/07 22:27:24.024654][info][142940][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.109673fps
+[07/07 22:27:24.024679][info][142962][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.103670fps
+[07/07 22:27:24.024700][info][142963][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.103670fps
+[07/07 22:27:29.042627][info][142940][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.091669fps
+[07/07 22:27:29.042663][info][142940][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.085674fps
+[07/07 22:27:29.042687][info][142962][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.091669fps
+[07/07 22:27:29.042694][info][142963][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.091669fps
+[07/07 22:27:34.054666][info][142940][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.127693fps
+[07/07 22:27:34.054711][info][142940][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.127693fps
+[07/07 22:27:34.054717][info][142962][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.127693fps
+[07/07 22:27:34.054757][info][142963][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.127693fps
+[07/07 22:27:39.068685][info][142940][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.109673fps
+[07/07 22:27:39.068711][info][142962][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.115677fps
+[07/07 22:27:39.068732][info][142940][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.115677fps
+[07/07 22:27:39.068776][info][142963][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.115677fps
+[07/07 22:27:44.083864][info][142940][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.109673fps
+[07/07 22:27:44.083891][info][142962][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.109673fps
+[07/07 22:27:44.083913][info][142940][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.109673fps
+[07/07 22:27:44.083957][info][142963][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.109673fps
+[07/07 22:27:47.271486][warning][142963][Pipeline.cpp:324] [CL8L56301JF] Output frameset queue is full, drop oldest frameset! [**1442 logs in 48012ms**]
+[07/07 22:27:49.097436][info][142940][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.121683fps
+[07/07 22:27:49.097466][info][142940][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.121683fps
+[07/07 22:27:49.097469][info][142962][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.121683fps
+[07/07 22:27:49.097481][info][142963][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.121683fps
+[07/07 22:27:54.111376][info][142940][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.115677fps
+[07/07 22:27:54.111399][info][142962][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.115677fps
+[07/07 22:27:54.111411][info][142940][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.115677fps
+[07/07 22:27:54.111441][info][142963][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.115677fps
+[07/07 22:27:59.125673][info][142940][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.115677fps
+[07/07 22:27:59.125711][info][142962][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.109673fps
+[07/07 22:27:59.125721][info][142940][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.109673fps
+[07/07 22:27:59.125739][info][142963][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.109673fps
+[07/07 22:28:04.140107][info][142940][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.109673fps
+[07/07 22:28:04.140137][info][142940][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.115677fps
+[07/07 22:28:04.140157][info][142962][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.115677fps
+[07/07 22:28:04.140165][info][142963][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.115677fps
+[07/07 22:28:09.154088][info][142940][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.115677fps
+[07/07 22:28:09.154124][info][142962][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.115677fps
+[07/07 22:28:09.154124][info][142940][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.115677fps
+[07/07 22:28:09.154144][info][142963][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.115677fps
+[07/07 22:28:14.168710][info][142940][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.109673fps
+[07/07 22:28:14.168738][info][142962][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.109673fps
+[07/07 22:28:14.168760][info][142940][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.109673fps
+[07/07 22:28:14.168776][info][142963][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.109673fps
+[07/07 22:28:18.389749][info][142745][Pipeline.cpp:367] [CL8L56301JF] Try to stop pipeline!
+[07/07 22:28:18.389762][info][142745][Pipeline.cpp:343] [CL8L56301JF] Try to stop streams!
+[07/07 22:28:18.389775][info][142745][SensorBase.cpp:210] [CL8L56301JF] Stream state changed from STREAMING to STOPPING@IR
+[07/07 22:28:18.389779][info][142745][SensorBase.cpp:210] [CL8L56301JF] Stream state changed from STOPPING to STOPPED@IR
+[07/07 22:28:18.389863][info][142745][Pipeline.cpp:357] [CL8L56301JF] Sensor stream stopped, sensorType=IR
+[07/07 22:28:18.389866][info][142745][SensorBase.cpp:210] [CL8L56301JF] Stream state changed from STREAMING to STOPPING@Depth
+[07/07 22:28:19.026565][info][142745][SensorBase.cpp:210] [CL8L56301JF] Stream state changed from STOPPING to STOPPED@Depth
+[07/07 22:28:19.026624][info][142745][Pipeline.cpp:357] [CL8L56301JF] Sensor stream stopped, sensorType=Depth
+[07/07 22:28:19.026626][info][142745][Pipeline.cpp:363] [CL8L56301JF] Stop streams done!
+[07/07 22:28:19.026633][info][142745][Pipeline.cpp:392] [CL8L56301JF] Stop pipeline done!
+[07/07 22:28:19.026658][info][142745][Pipeline.cpp:65] [CL8L56301JF] Pipeline destroyed! @0x61FFEA11DE40
+[07/07 22:28:19.033949][info][142745][ObLibuvcDevicePort.cpp:87] uvc_close done.
+[07/07 22:28:19.033950][info][142745][ObLibuvcDevicePort.cpp:88] ~ObLibuvcDevicePort done
+[07/07 22:28:19.033965][info][142745][SensorBase.cpp:47] [CL8L56301JF] SensorBase is destroyed
+[07/07 22:28:19.033970][info][142745][SensorBase.cpp:47] [CL8L56301JF] SensorBase is destroyed
+[07/07 22:28:19.040690][info][142745][ObLibuvcDevicePort.cpp:87] uvc_close done.
+[07/07 22:28:19.040690][info][142745][ObLibuvcDevicePort.cpp:88] ~ObLibuvcDevicePort done
+[07/07 22:28:19.940491][warning][143317][Pipeline.cpp:324] [CL8L56301JF] Output frameset queue is full, drop oldest frameset! [**937 logs in 32668ms, last: 22:28:18.384667**]
+[07/07 22:30:01.753745][info][143498][LinuxUsbPal.cpp:334] Create PollingDeviceWatcher!
+[07/07 22:30:01.753764][info][143498][DeviceManager.cpp:25] Current found device(s): (1)
+[07/07 22:30:01.753766][info][143498][DeviceManager.cpp:34] 	- Name: FemtoBolt, PID: 0x066b, SN/ID: CL8L56301JF, Connection: USB3.1
+[07/07 22:30:01.753768][info][143498][DeviceManager.cpp:405] Enable net device enumeration: true
+[07/07 22:30:02.756451][info][143498][DeviceManager.cpp:25] Current device(s) list: (1)
+[07/07 22:30:02.756463][info][143498][DeviceManager.cpp:34] 	- Name: FemtoBolt, PID: 0x066b, SN/ID: CL8L56301JF, Connection: USB3.1
+[07/07 22:30:03.101641][info][143498][DeviceManager.cpp:199] Device created successfully! Name: Femto Bolt, PID: 0x066b, SN/ID: CL8L56301JF FW: 1.1.3
+[07/07 22:30:03.101675][info][143498][Pipeline.cpp:54] [CL8L56301JF] Pipeline created with device: {name: Femto Bolt, sn: CL8L56301JF}, @0x594580C5C8B0
+[07/07 22:30:03.102383][info][143498][RawPhaseStreamer.cpp:482] Succeed to load depth engine plugin
+[07/07 22:30:03.112541][info][143674][RawPhaseStreamer.cpp:512] initNvramData: metadataHeader.size: 486496, metadataHeader.width: 0, metadataHeader.height: 0
+[07/07 22:30:03.563883][info][143498][Pipeline.cpp:228] [CL8L56301JF] Check and set config done!
+[07/07 22:30:03.563888][info][143498][Pipeline.cpp:266] [CL8L56301JF] Try to start streams!
+[07/07 22:30:03.563891][info][143498][VideoSensor.cpp:58] [CL8L56301JF] Try to start stream: {type: Depth, format: Y16, width: 640, height: 576, fps: 30}
+[07/07 22:30:03.563895][info][143498][SensorBase.cpp:210] [CL8L56301JF] Stream state changed from STOPPED to STARTING@Depth
+[07/07 22:30:03.563896][info][143498][VideoSensor.cpp:127] [CL8L56301JF] Start backend stream: {type: Depth, format: Y16, width: 640, height: 576, fps: 30}
+[07/07 22:30:03.644634][info][143498][VideoSensor.cpp:58] [CL8L56301JF] Try to start stream: {type: IR, format: Y16, width: 640, height: 576, fps: 30}
+[07/07 22:30:03.644637][info][143498][SensorBase.cpp:210] [CL8L56301JF] Stream state changed from STOPPED to STARTING@IR
+[07/07 22:30:03.644638][info][143498][VideoSensor.cpp:127] [CL8L56301JF] Start backend stream: {type: IR, format: Y16, width: 640, height: 576, fps: 30}
+[07/07 22:30:03.644640][info][143498][Pipeline.cpp:293] [CL8L56301JF] Start streams done!
+[07/07 22:30:03.644640][info][143498][Pipeline.cpp:250] [CL8L56301JF] Pipeline start done!
+[07/07 22:30:05.644779][warning][143498][Pipeline.cpp:335] [CL8L56301JF] Wait for frame timeout, you can try to increase the wait time! current timeout=2000
+[07/07 22:30:09.644939][warning][143498][Pipeline.cpp:335] [CL8L56301JF] Wait for frame timeout, you can try to increase the wait time! current timeout=2000 [**2 logs in 4000ms**]
+[07/07 22:30:09.671409][error][143676][RawPhaseStreamer.cpp:267] Frame data size error: rawFrameSize: 2795699000, frameDataSize: 2341656, nRows: 27459
+[07/07 22:30:09.706353][info][143676][SensorBase.cpp:210] [CL8L56301JF] Stream state changed from STARTING to STREAMING@IR
+[07/07 22:30:09.706522][info][143676][SensorBase.cpp:210] [CL8L56301JF] Stream state changed from STARTING to STREAMING@Depth
+[07/07 22:30:09.729486][warning][143676][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: TimestampAnomalyDetector.cpp(63)
+ - msg: Timestamp anomaly detected, timestamp: 456404473882, cacheTimestamp: 456398762136 ,currentDiff: 5711746, maxValidTimestampDiff: 5000000
+ - type: UNKNOWN
+ - status: 101
+[07/07 22:30:09.729616][warning][143676][SensorBase.cpp:432] [CL8L56301JF] Execute failure! A libobsensor_exception has occurred!
+ - where: SensorBase.cpp(432):outputFrame
+ - msg: Timestamp anomaly detected, timestamp: 456404473882, cacheTimestamp: 456398762136 ,currentDiff: 5711746, maxValidTimestampDiff: 5000000
+ - type: N11libobsensor21recoverable_exceptionE
+ - status: 101
+[07/07 22:30:09.729621][error][143676][SensorBase.cpp:432] [CL8L56301JF] Timestamp anomaly detected, frame: 456404473882, sensor: IR
+[07/07 22:30:09.729761][warning][143676][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: TimestampAnomalyDetector.cpp(63)
+ - msg: Timestamp anomaly detected, timestamp: 456404473882, cacheTimestamp: 456398762136 ,currentDiff: 5711746, maxValidTimestampDiff: 5000000
+ - type: UNKNOWN
+ - status: 101
+[07/07 22:30:09.729770][warning][143676][SensorBase.cpp:432] [CL8L56301JF] Execute failure! A libobsensor_exception has occurred!
+ - where: SensorBase.cpp(432):outputFrame
+ - msg: Timestamp anomaly detected, timestamp: 456404473882, cacheTimestamp: 456398762136 ,currentDiff: 5711746, maxValidTimestampDiff: 5000000
+ - type: N11libobsensor21recoverable_exceptionE
+ - status: 101
+[07/07 22:30:09.729772][error][143676][SensorBase.cpp:432] [CL8L56301JF] Timestamp anomaly detected, frame: 456404473882, sensor: Depth
+[07/07 22:30:10.079014][warning][143700][Pipeline.cpp:324] [CL8L56301JF] Output frameset queue is full, drop oldest frameset!
+[07/07 22:30:13.100812][warning][143700][Pipeline.cpp:324] [CL8L56301JF] Output frameset queue is full, drop oldest frameset! [**91 logs in 3021ms**]
+[07/07 22:30:14.727588][info][143676][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.870346fps
+[07/07 22:30:14.727621][info][143699][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.671181fps
+[07/07 22:30:14.727631][info][143676][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.870346fps
+[07/07 22:30:14.727648][info][143700][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.671181fps
+[07/07 22:30:19.110583][warning][143700][Pipeline.cpp:324] [CL8L56301JF] Output frameset queue is full, drop oldest frameset! [**180 logs in 6009ms**]
+[07/07 22:30:19.741462][info][143676][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.115677fps
+[07/07 22:30:19.741483][info][143699][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.115677fps
+[07/07 22:30:19.741486][info][143676][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.115677fps
+[07/07 22:30:19.741536][info][143700][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.115677fps
+[07/07 22:30:24.755523][info][143676][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.115677fps
+[07/07 22:30:24.755569][info][143699][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.115677fps
+[07/07 22:30:24.755570][info][143676][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.115677fps
+[07/07 22:30:24.755630][info][143700][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.115677fps
+[07/07 22:30:29.769301][info][143676][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.115677fps
+[07/07 22:30:29.769329][info][143676][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.115677fps
+[07/07 22:30:29.769352][info][143699][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.115677fps
+[07/07 22:30:29.769358][info][143700][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.115677fps
+[07/07 22:30:31.130738][warning][143700][Pipeline.cpp:324] [CL8L56301JF] Output frameset queue is full, drop oldest frameset! [**362 logs in 12020ms**]
+[07/07 22:30:34.787033][info][143676][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.091669fps
+[07/07 22:30:34.787059][info][143699][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.091669fps
+[07/07 22:30:34.787065][info][143676][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.091669fps
+[07/07 22:30:34.787111][info][143700][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.091669fps
+[07/07 22:30:39.800926][info][143676][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.115677fps
+[07/07 22:30:39.800949][info][143699][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.115677fps
+[07/07 22:30:39.800958][info][143676][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.115677fps
+[07/07 22:30:39.801003][info][143700][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.115677fps
+[07/07 22:30:44.814778][info][143676][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.115677fps
+[07/07 22:30:44.814808][info][143676][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.115677fps
+[07/07 22:30:44.814829][info][143699][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.115677fps
+[07/07 22:30:44.814833][info][143700][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.115677fps
+[07/07 22:30:49.828755][info][143676][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.115677fps
+[07/07 22:30:49.828803][info][143676][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.115677fps
+[07/07 22:30:49.828806][info][143699][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.115677fps
+[07/07 22:30:49.828848][info][143700][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.115677fps
+[07/07 22:30:54.842877][info][143676][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.115677fps
+[07/07 22:30:54.842901][info][143699][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.115677fps
+[07/07 22:30:54.842908][info][143676][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.115677fps
+[07/07 22:30:54.842951][info][143700][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.115677fps
+[07/07 22:30:55.141253][warning][143700][Pipeline.cpp:324] [CL8L56301JF] Output frameset queue is full, drop oldest frameset! [**723 logs in 24010ms**]
+[07/07 22:30:59.857709][info][143676][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.109673fps
+[07/07 22:30:59.857740][info][143676][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.109673fps
+[07/07 22:30:59.857756][info][143699][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.109673fps
+[07/07 22:30:59.857775][info][143700][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.109673fps
+[07/07 22:31:04.870983][info][143676][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.121683fps
+[07/07 22:31:04.871009][info][143699][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.121683fps
+[07/07 22:31:04.871014][info][143676][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.121683fps
+[07/07 22:31:04.871028][info][143700][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.121683fps
+[07/07 22:31:09.884913][info][143676][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.115677fps
+[07/07 22:31:09.884936][info][143699][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.115677fps
+[07/07 22:31:09.884942][info][143676][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.115677fps
+[07/07 22:31:09.884957][info][143700][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.115677fps
+[07/07 22:31:14.899044][info][143676][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.115677fps
+[07/07 22:31:14.899065][info][143699][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.115677fps
+[07/07 22:31:14.899071][info][143676][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.115677fps
+[07/07 22:31:14.899081][info][143700][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.115677fps
+[07/07 22:31:19.913056][info][143676][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.115677fps
+[07/07 22:31:19.913079][info][143699][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.115677fps
+[07/07 22:31:19.913086][info][143676][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.115677fps
+[07/07 22:31:19.913097][info][143700][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.115677fps
+[07/07 22:31:24.927279][info][143676][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.115677fps
+[07/07 22:31:24.927316][info][143699][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.115677fps
+[07/07 22:31:24.927326][info][143676][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.115677fps
+[07/07 22:31:24.927372][info][143700][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.115677fps
+[07/07 22:31:29.940502][info][143676][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.121683fps
+[07/07 22:31:29.940541][info][143699][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.121683fps
+[07/07 22:31:29.940552][info][143676][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.121683fps
+[07/07 22:31:29.940596][info][143700][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.121683fps
+[07/07 22:31:34.955047][info][143676][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.109673fps
+[07/07 22:31:34.955078][info][143676][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.109673fps
+[07/07 22:31:34.955096][info][143699][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.109673fps
+[07/07 22:31:34.955102][info][143700][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.109673fps
+[07/07 22:31:39.968542][info][143676][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.121683fps
+[07/07 22:31:39.968574][info][143676][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.121683fps
+[07/07 22:31:39.968590][info][143699][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.121683fps
+[07/07 22:31:39.968595][info][143700][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.121683fps
+[07/07 22:31:43.156210][warning][143700][Pipeline.cpp:324] [CL8L56301JF] Output frameset queue is full, drop oldest frameset! [**1446 logs in 48014ms**]
+[07/07 22:31:44.982371][info][143676][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.115677fps
+[07/07 22:31:44.982398][info][143699][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.115677fps
+[07/07 22:31:44.982421][info][143676][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.115677fps
+[07/07 22:31:44.982465][info][143700][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.115677fps
+[07/07 22:31:49.996061][info][143676][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.115677fps
+[07/07 22:31:49.996088][info][143699][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.115677fps
+[07/07 22:31:49.996102][info][143676][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.115677fps
+[07/07 22:31:49.996117][info][143700][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.115677fps
+[07/07 22:31:55.008228][info][143676][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.127693fps
+[07/07 22:31:55.008259][info][143676][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.127693fps
+[07/07 22:31:55.008276][info][143699][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.127693fps
+[07/07 22:31:55.008287][info][143700][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.127693fps
+[07/07 22:32:00.022728][info][143676][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.109673fps
+[07/07 22:32:00.022768][info][143676][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.109673fps
+[07/07 22:32:00.022775][info][143699][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.109673fps
+[07/07 22:32:00.022797][info][143700][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.109673fps
+[07/07 22:32:05.036284][info][143676][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.121683fps
+[07/07 22:32:05.036317][info][143676][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.121683fps
+[07/07 22:32:05.036333][info][143699][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.121683fps
+[07/07 22:32:05.036343][info][143700][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.121683fps
+[07/07 22:32:10.049586][info][143676][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.121683fps
+[07/07 22:32:10.049617][info][143676][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.121683fps
+[07/07 22:32:10.049633][info][143699][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.121683fps
+[07/07 22:32:10.049641][info][143700][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.121683fps
+[07/07 22:32:15.064763][info][143676][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.103670fps
+[07/07 22:32:15.064793][info][143676][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.103670fps
+[07/07 22:32:15.064810][info][143699][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.103670fps
+[07/07 22:32:15.064817][info][143700][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.103670fps
+[07/07 22:32:20.077348][info][143676][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.127693fps
+[07/07 22:32:20.077370][info][143699][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.127693fps
+[07/07 22:32:20.077386][info][143676][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.127693fps
+[07/07 22:32:20.077410][info][143700][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.127693fps
+[07/07 22:32:25.090813][info][143676][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.115677fps
+[07/07 22:32:25.090839][info][143699][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.115677fps
+[07/07 22:32:25.090859][info][143676][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.115677fps
+[07/07 22:32:25.090876][info][143700][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.115677fps
+[07/07 22:32:30.104680][info][143676][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.115677fps
+[07/07 22:32:30.104709][info][143699][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.115677fps
+[07/07 22:32:30.104728][info][143676][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.115677fps
+[07/07 22:32:30.104744][info][143700][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.115677fps
+[07/07 22:32:35.117484][info][143676][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.127693fps
+[07/07 22:32:35.117507][info][143699][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.127693fps
+[07/07 22:32:35.117518][info][143676][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.127693fps
+[07/07 22:32:35.117563][info][143700][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.127693fps
+[07/07 22:32:40.133006][info][143676][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.103670fps
+[07/07 22:32:40.133052][info][143676][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.103670fps
+[07/07 22:32:40.133053][info][143699][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.103670fps
+[07/07 22:32:40.133067][info][143700][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.103670fps
+[07/07 22:32:43.187819][warning][143700][Pipeline.cpp:324] [CL8L56301JF] Output frameset queue is full, drop oldest frameset! [**1808 logs in 60031ms**]
+[07/07 22:32:45.147089][info][143676][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.115677fps
+[07/07 22:32:45.147115][info][143699][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.115677fps
+[07/07 22:32:45.147120][info][143676][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.115677fps
+[07/07 22:32:45.147165][info][143700][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.115677fps
+[07/07 22:32:50.161145][info][143676][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.115677fps
+[07/07 22:32:50.161170][info][143699][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.115677fps
+[07/07 22:32:50.161174][info][143676][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.115677fps
+[07/07 22:32:50.161190][info][143700][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.115677fps
+[07/07 22:32:55.173855][info][143676][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.121683fps
+[07/07 22:32:55.173886][info][143676][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.121683fps
+[07/07 22:32:55.173906][info][143699][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.121683fps
+[07/07 22:32:55.173913][info][143700][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.121683fps
+[07/07 22:33:00.187613][info][143676][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.121683fps
+[07/07 22:33:00.187634][info][143699][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.121683fps
+[07/07 22:33:00.187645][info][143676][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.121683fps
+[07/07 22:33:00.187689][info][143700][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.115677fps
+[07/07 22:33:05.202638][info][143676][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.109673fps
+[07/07 22:33:05.202666][info][143699][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.103670fps
+[07/07 22:33:05.202679][info][143676][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.103670fps
+[07/07 22:33:05.202716][info][143700][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.109673fps
+[07/07 22:33:10.216646][info][143676][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.115677fps
+[07/07 22:33:10.216678][info][143699][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.115677fps
+[07/07 22:33:10.216698][info][143676][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.115677fps
+[07/07 22:33:10.216716][info][143700][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.115677fps
+[07/07 22:33:15.230448][info][143676][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.115677fps
+[07/07 22:33:15.230476][info][143699][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.121683fps
+[07/07 22:33:15.230498][info][143676][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.121683fps
+[07/07 22:33:15.230519][info][143700][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.121683fps
+[07/07 22:33:20.243854][info][143676][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.115677fps
+[07/07 22:33:20.243884][info][143676][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.115677fps
+[07/07 22:33:20.243891][info][143699][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.115677fps
+[07/07 22:33:20.243899][info][143700][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.115677fps
+[07/07 22:33:25.257208][info][143676][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.121683fps
+[07/07 22:33:25.257234][info][143699][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.121683fps
+[07/07 22:33:25.257255][info][143676][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.121683fps
+[07/07 22:33:25.257299][info][143700][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.121683fps
+[07/07 22:33:30.270333][info][143676][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.121683fps
+[07/07 22:33:30.270363][info][143676][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.121683fps
+[07/07 22:33:30.270381][info][143699][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.121683fps
+[07/07 22:33:30.270386][info][143700][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.121683fps
+[07/07 22:33:35.283529][info][143676][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.121683fps
+[07/07 22:33:35.283554][info][143699][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.121683fps
+[07/07 22:33:35.283559][info][143676][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.121683fps
+[07/07 22:33:35.283575][info][143700][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.121683fps
+[07/07 22:33:40.296475][info][143676][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.121683fps
+[07/07 22:33:40.296522][info][143676][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.121683fps
+[07/07 22:33:40.296528][info][143699][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.121683fps
+[07/07 22:33:40.296538][info][143700][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.121683fps
+[07/07 22:33:43.217519][warning][143700][Pipeline.cpp:324] [CL8L56301JF] Output frameset queue is full, drop oldest frameset! [**1808 logs in 60029ms**]
+[07/07 22:33:45.309682][info][143676][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.115677fps
+[07/07 22:33:45.309715][info][143676][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.115677fps
+[07/07 22:33:45.309733][info][143699][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.115677fps
+[07/07 22:33:45.309742][info][143700][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.115677fps
+[07/07 22:33:50.322948][info][143676][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.121683fps
+[07/07 22:33:50.322995][info][143676][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.121683fps
+[07/07 22:33:50.323001][info][143699][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.121683fps
+[07/07 22:33:50.323016][info][143700][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.121683fps
+[07/07 22:33:55.336105][info][143676][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.121683fps
+[07/07 22:33:55.336137][info][143676][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.121683fps
+[07/07 22:33:55.336157][info][143699][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.121683fps
+[07/07 22:33:55.336168][info][143700][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.121683fps
+[07/07 22:34:00.349544][info][143676][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.121683fps
+[07/07 22:34:00.349581][info][143699][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.121683fps
+[07/07 22:34:00.349592][info][143676][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.121683fps
+[07/07 22:34:00.349636][info][143700][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.121683fps
+[07/07 22:34:05.362514][info][143676][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.121683fps
+[07/07 22:34:05.362544][info][143699][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.121683fps
+[07/07 22:34:05.362547][info][143676][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.121683fps
+[07/07 22:34:05.362564][info][143700][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.121683fps
+[07/07 22:34:07.074916][info][143498][Pipeline.cpp:367] [CL8L56301JF] Try to stop pipeline!
+[07/07 22:34:07.074924][info][143498][Pipeline.cpp:343] [CL8L56301JF] Try to stop streams!
+[07/07 22:34:07.074934][info][143498][SensorBase.cpp:210] [CL8L56301JF] Stream state changed from STREAMING to STOPPING@IR
+[07/07 22:34:07.074937][info][143498][SensorBase.cpp:210] [CL8L56301JF] Stream state changed from STOPPING to STOPPED@IR
+[07/07 22:34:07.074962][info][143498][Pipeline.cpp:357] [CL8L56301JF] Sensor stream stopped, sensorType=IR
+[07/07 22:34:07.074964][info][143498][SensorBase.cpp:210] [CL8L56301JF] Stream state changed from STREAMING to STOPPING@Depth
+[07/07 22:34:07.788852][info][143498][SensorBase.cpp:210] [CL8L56301JF] Stream state changed from STOPPING to STOPPED@Depth
+[07/07 22:34:07.788912][info][143498][Pipeline.cpp:357] [CL8L56301JF] Sensor stream stopped, sensorType=Depth
+[07/07 22:34:07.788914][info][143498][Pipeline.cpp:363] [CL8L56301JF] Stop streams done!
+[07/07 22:34:07.788921][info][143498][Pipeline.cpp:392] [CL8L56301JF] Stop pipeline done!
+[07/07 22:34:07.788947][info][143498][Pipeline.cpp:65] [CL8L56301JF] Pipeline destroyed! @0x594580C5C8B0
+[07/07 22:34:07.796306][info][143498][ObLibuvcDevicePort.cpp:87] uvc_close done.
+[07/07 22:34:07.796309][info][143498][ObLibuvcDevicePort.cpp:88] ~ObLibuvcDevicePort done
+[07/07 22:34:07.796324][info][143498][SensorBase.cpp:47] [CL8L56301JF] SensorBase is destroyed
+[07/07 22:34:07.796329][info][143498][SensorBase.cpp:47] [CL8L56301JF] SensorBase is destroyed
+[07/07 22:34:07.802937][info][143498][ObLibuvcDevicePort.cpp:87] uvc_close done.
+[07/07 22:34:07.802938][info][143498][ObLibuvcDevicePort.cpp:88] ~ObLibuvcDevicePort done
+[07/07 22:34:08.135710][warning][143949][Pipeline.cpp:324] [CL8L56301JF] Output frameset queue is full, drop oldest frameset! [**718 logs in 24918ms, last: 22:34:07.055871**]
+[07/07 22:34:19.003720][info][144021][LinuxUsbPal.cpp:334] Create PollingDeviceWatcher!
+[07/07 22:34:19.003741][info][144021][DeviceManager.cpp:25] Current found device(s): (1)
+[07/07 22:34:19.003742][info][144021][DeviceManager.cpp:34] 	- Name: FemtoBolt, PID: 0x066b, SN/ID: CL8L56301JF, Connection: USB3.1
+[07/07 22:34:19.003744][info][144021][DeviceManager.cpp:405] Enable net device enumeration: true
+[07/07 22:34:20.006579][info][144021][DeviceManager.cpp:25] Current device(s) list: (1)
+[07/07 22:34:20.006588][info][144021][DeviceManager.cpp:34] 	- Name: FemtoBolt, PID: 0x066b, SN/ID: CL8L56301JF, Connection: USB3.1
+[07/07 22:34:20.349927][info][144021][DeviceManager.cpp:199] Device created successfully! Name: Femto Bolt, PID: 0x066b, SN/ID: CL8L56301JF FW: 1.1.3
+[07/07 22:34:20.349937][info][144021][Pipeline.cpp:54] [CL8L56301JF] Pipeline created with device: {name: Femto Bolt, sn: CL8L56301JF}, @0x55C8A945EB10
+[07/07 22:34:20.350414][info][144021][RawPhaseStreamer.cpp:482] Succeed to load depth engine plugin
+[07/07 22:34:20.360672][info][144205][RawPhaseStreamer.cpp:512] initNvramData: metadataHeader.size: 486496, metadataHeader.width: 0, metadataHeader.height: 0
+[07/07 22:34:20.811801][info][144021][Pipeline.cpp:228] [CL8L56301JF] Check and set config done!
+[07/07 22:34:20.811810][info][144021][Pipeline.cpp:266] [CL8L56301JF] Try to start streams!
+[07/07 22:34:20.811815][info][144021][VideoSensor.cpp:58] [CL8L56301JF] Try to start stream: {type: Depth, format: Y16, width: 640, height: 576, fps: 30}
+[07/07 22:34:20.811820][info][144021][SensorBase.cpp:210] [CL8L56301JF] Stream state changed from STOPPED to STARTING@Depth
+[07/07 22:34:20.811822][info][144021][VideoSensor.cpp:127] [CL8L56301JF] Start backend stream: {type: Depth, format: Y16, width: 640, height: 576, fps: 30}
+[07/07 22:34:20.892276][info][144021][VideoSensor.cpp:58] [CL8L56301JF] Try to start stream: {type: IR, format: Y16, width: 640, height: 576, fps: 30}
+[07/07 22:34:20.892286][info][144021][SensorBase.cpp:210] [CL8L56301JF] Stream state changed from STOPPED to STARTING@IR
+[07/07 22:34:20.892289][info][144021][VideoSensor.cpp:127] [CL8L56301JF] Start backend stream: {type: IR, format: Y16, width: 640, height: 576, fps: 30}
+[07/07 22:34:20.892291][info][144021][Pipeline.cpp:293] [CL8L56301JF] Start streams done!
+[07/07 22:34:20.892292][info][144021][Pipeline.cpp:250] [CL8L56301JF] Pipeline start done!
+[07/07 22:34:22.892434][warning][144021][Pipeline.cpp:335] [CL8L56301JF] Wait for frame timeout, you can try to increase the wait time! current timeout=2000
+[07/07 22:34:26.892696][warning][144021][Pipeline.cpp:335] [CL8L56301JF] Wait for frame timeout, you can try to increase the wait time! current timeout=2000 [**2 logs in 4000ms**]
+[07/07 22:34:26.918704][error][144207][RawPhaseStreamer.cpp:267] Frame data size error: rawFrameSize: 18446744067508509216, frameDataSize: 2341656, nRows: 24176
+[07/07 22:34:26.958305][info][144207][SensorBase.cpp:210] [CL8L56301JF] Stream state changed from STARTING to STREAMING@IR
+[07/07 22:34:26.958474][info][144207][SensorBase.cpp:210] [CL8L56301JF] Stream state changed from STARTING to STREAMING@Depth
+[07/07 22:34:26.983059][warning][144207][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: TimestampAnomalyDetector.cpp(63)
+ - msg: Timestamp anomaly detected, timestamp: 456661726575, cacheTimestamp: 456656015885 ,currentDiff: 5710690, maxValidTimestampDiff: 5000000
+ - type: UNKNOWN
+ - status: 101
+[07/07 22:34:26.983181][warning][144207][SensorBase.cpp:432] [CL8L56301JF] Execute failure! A libobsensor_exception has occurred!
+ - where: SensorBase.cpp(432):outputFrame
+ - msg: Timestamp anomaly detected, timestamp: 456661726575, cacheTimestamp: 456656015885 ,currentDiff: 5710690, maxValidTimestampDiff: 5000000
+ - type: N11libobsensor21recoverable_exceptionE
+ - status: 101
+[07/07 22:34:26.983186][error][144207][SensorBase.cpp:432] [CL8L56301JF] Timestamp anomaly detected, frame: 456661726575, sensor: IR
+[07/07 22:34:26.983326][warning][144207][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: TimestampAnomalyDetector.cpp(63)
+ - msg: Timestamp anomaly detected, timestamp: 456661726575, cacheTimestamp: 456656015885 ,currentDiff: 5710690, maxValidTimestampDiff: 5000000
+ - type: UNKNOWN
+ - status: 101
+[07/07 22:34:26.983334][warning][144207][SensorBase.cpp:432] [CL8L56301JF] Execute failure! A libobsensor_exception has occurred!
+ - where: SensorBase.cpp(432):outputFrame
+ - msg: Timestamp anomaly detected, timestamp: 456661726575, cacheTimestamp: 456656015885 ,currentDiff: 5710690, maxValidTimestampDiff: 5000000
+ - type: N11libobsensor21recoverable_exceptionE
+ - status: 101
+[07/07 22:34:26.983336][error][144207][SensorBase.cpp:432] [CL8L56301JF] Timestamp anomaly detected, frame: 456661726575, sensor: Depth
+[07/07 22:34:27.325525][warning][144222][Pipeline.cpp:324] [CL8L56301JF] Output frameset queue is full, drop oldest frameset!
+[07/07 22:34:30.346558][warning][144222][Pipeline.cpp:324] [CL8L56301JF] Output frameset queue is full, drop oldest frameset! [**91 logs in 3021ms**]
+[07/07 22:34:31.973404][info][144207][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.907278fps
+[07/07 22:34:31.973438][info][144221][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.707878fps
+[07/07 22:34:31.973453][info][144207][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.907278fps
+[07/07 22:34:31.973499][info][144222][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.707878fps
+[07/07 22:34:36.355035][warning][144222][Pipeline.cpp:324] [CL8L56301JF] Output frameset queue is full, drop oldest frameset! [**180 logs in 6008ms**]
+[07/07 22:34:36.986871][info][144207][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.115677fps
+[07/07 22:34:36.986896][info][144221][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.115677fps
+[07/07 22:34:36.986899][info][144207][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.115677fps
+[07/07 22:34:36.986945][info][144222][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.115677fps
+[07/07 22:34:42.000346][info][144207][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.121683fps
+[07/07 22:34:42.000374][info][144221][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.121683fps
+[07/07 22:34:42.000375][info][144207][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.121683fps
+[07/07 22:34:42.000425][info][144222][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.121683fps
+[07/07 22:34:47.014033][info][144207][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.115677fps
+[07/07 22:34:47.014062][info][144221][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.115677fps
+[07/07 22:34:47.014067][info][144207][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.115677fps
+[07/07 22:34:47.014083][info][144222][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.115677fps
+[07/07 22:34:48.375287][warning][144222][Pipeline.cpp:324] [CL8L56301JF] Output frameset queue is full, drop oldest frameset! [**362 logs in 12020ms**]
+[07/07 22:34:52.031135][info][144207][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.097666fps
+[07/07 22:34:52.031165][info][144221][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.097666fps
+[07/07 22:34:52.031175][info][144207][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.097666fps
+[07/07 22:34:52.031208][info][144222][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.097666fps
+[07/07 22:34:57.044998][info][144207][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.115677fps
+[07/07 22:34:57.045034][info][144221][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.115677fps
+[07/07 22:34:57.045049][info][144207][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.115677fps
+[07/07 22:34:57.045073][info][144222][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.115677fps
+[07/07 22:35:02.058709][info][144207][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.115677fps
+[07/07 22:35:02.058738][info][144221][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.115677fps
+[07/07 22:35:02.058741][info][144207][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.115677fps
+[07/07 22:35:02.058773][info][144222][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.115677fps
+[07/07 22:35:07.072043][info][144207][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.121683fps
+[07/07 22:35:07.072081][info][144207][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.121683fps
+[07/07 22:35:07.072093][info][144221][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.121683fps
+[07/07 22:35:07.072128][info][144222][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.121683fps
+[07/07 22:35:12.084519][info][144207][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.127693fps
+[07/07 22:35:12.084541][info][144221][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.127693fps
+[07/07 22:35:12.084561][info][144207][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.127693fps
+[07/07 22:35:12.084582][info][144222][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.127693fps
+[07/07 22:35:12.383437][warning][144222][Pipeline.cpp:324] [CL8L56301JF] Output frameset queue is full, drop oldest frameset! [**723 logs in 24008ms**]
+[07/07 22:35:17.098357][info][144207][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.115677fps
+[07/07 22:35:17.098385][info][144221][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.115677fps
+[07/07 22:35:17.098405][info][144207][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.115677fps
+[07/07 22:35:17.098416][info][144222][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.115677fps
+[07/07 22:35:22.112788][info][144207][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.109673fps
+[07/07 22:35:22.112818][info][144221][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.109673fps
+[07/07 22:35:22.112839][info][144207][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.109673fps
+[07/07 22:35:22.112857][info][144222][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.109673fps
+[07/07 22:35:27.125996][info][144207][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.121683fps
+[07/07 22:35:27.126022][info][144221][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.121683fps
+[07/07 22:35:27.126041][info][144207][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.121683fps
+[07/07 22:35:27.126087][info][144222][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.121683fps
+[07/07 22:35:32.138339][info][144207][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.127693fps
+[07/07 22:35:32.138370][info][144207][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.127693fps
+[07/07 22:35:32.138387][info][144221][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.127693fps
+[07/07 22:35:32.138412][info][144222][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.127693fps
+[07/07 22:35:37.153143][info][144207][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.109673fps
+[07/07 22:35:37.153182][info][144207][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.109673fps
+[07/07 22:35:37.153193][info][144221][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.109673fps
+[07/07 22:35:37.153200][info][144222][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.109673fps
+[07/07 22:35:42.166957][info][144207][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.115677fps
+[07/07 22:35:42.166978][info][144221][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.115677fps
+[07/07 22:35:42.166986][info][144207][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.115677fps
+[07/07 22:35:42.167031][info][144222][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.115677fps
+[07/07 22:35:47.180544][info][144207][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.121683fps
+[07/07 22:35:47.180572][info][144207][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.121683fps
+[07/07 22:35:47.180596][info][144221][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.121683fps
+[07/07 22:35:47.180611][info][144222][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.121683fps
+[07/07 22:35:52.194106][info][144207][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.115677fps
+[07/07 22:35:52.194128][info][144221][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.115677fps
+[07/07 22:35:52.194147][info][144207][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.115677fps
+[07/07 22:35:52.194165][info][144222][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.115677fps
+[07/07 22:35:57.207510][info][144207][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.121683fps
+[07/07 22:35:57.207540][info][144207][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.121683fps
+[07/07 22:35:57.207558][info][144221][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.121683fps
+[07/07 22:35:57.207584][info][144222][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.121683fps
+[07/07 22:36:00.393965][warning][144222][Pipeline.cpp:324] [CL8L56301JF] Output frameset queue is full, drop oldest frameset! [**1446 logs in 48010ms**]
+[07/07 22:36:02.220937][info][144207][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.115677fps
+[07/07 22:36:02.220970][info][144221][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.115677fps
+[07/07 22:36:02.220976][info][144207][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.115677fps
+[07/07 22:36:02.220992][info][144222][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.115677fps
+[07/07 22:36:07.233877][info][144207][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.121683fps
+[07/07 22:36:07.233914][info][144207][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.121683fps
+[07/07 22:36:07.233922][info][144221][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.121683fps
+[07/07 22:36:07.233928][info][144222][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.121683fps
+[07/07 22:36:12.247947][info][144207][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.115677fps
+[07/07 22:36:12.247969][info][144221][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.115677fps
+[07/07 22:36:12.247986][info][144207][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.115677fps
+[07/07 22:36:12.248003][info][144222][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.115677fps
+[07/07 22:36:17.261040][info][144207][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.121683fps
+[07/07 22:36:17.261076][info][144221][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.121683fps
+[07/07 22:36:17.261091][info][144207][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.121683fps
+[07/07 22:36:17.261116][info][144222][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.121683fps
+[07/07 22:36:19.838830][info][144021][Pipeline.cpp:367] [CL8L56301JF] Try to stop pipeline!
+[07/07 22:36:19.838840][info][144021][Pipeline.cpp:343] [CL8L56301JF] Try to stop streams!
+[07/07 22:36:19.838849][info][144021][SensorBase.cpp:210] [CL8L56301JF] Stream state changed from STREAMING to STOPPING@IR
+[07/07 22:36:19.838852][info][144021][SensorBase.cpp:210] [CL8L56301JF] Stream state changed from STOPPING to STOPPED@IR
+[07/07 22:36:19.838896][info][144021][Pipeline.cpp:357] [CL8L56301JF] Sensor stream stopped, sensorType=IR
+[07/07 22:36:19.838898][info][144021][SensorBase.cpp:210] [CL8L56301JF] Stream state changed from STREAMING to STOPPING@Depth
+[07/07 22:36:20.534715][info][144021][SensorBase.cpp:210] [CL8L56301JF] Stream state changed from STOPPING to STOPPED@Depth
+[07/07 22:36:20.534764][info][144021][Pipeline.cpp:357] [CL8L56301JF] Sensor stream stopped, sensorType=Depth
+[07/07 22:36:20.534765][info][144021][Pipeline.cpp:363] [CL8L56301JF] Stop streams done!
+[07/07 22:36:20.534770][info][144021][Pipeline.cpp:392] [CL8L56301JF] Stop pipeline done!
+[07/07 22:36:20.534789][info][144021][Pipeline.cpp:65] [CL8L56301JF] Pipeline destroyed! @0x55C8A945EB10
+[07/07 22:36:20.542160][info][144021][ObLibuvcDevicePort.cpp:87] uvc_close done.
+[07/07 22:36:20.542162][info][144021][ObLibuvcDevicePort.cpp:88] ~ObLibuvcDevicePort done
+[07/07 22:36:20.542178][info][144021][SensorBase.cpp:47] [CL8L56301JF] SensorBase is destroyed
+[07/07 22:36:20.542183][info][144021][SensorBase.cpp:47] [CL8L56301JF] SensorBase is destroyed
+[07/07 22:36:20.548693][info][144021][ObLibuvcDevicePort.cpp:87] uvc_close done.
+[07/07 22:36:20.548694][info][144021][ObLibuvcDevicePort.cpp:88] ~ObLibuvcDevicePort done
+[07/07 22:36:21.184200][warning][144394][Pipeline.cpp:324] [CL8L56301JF] Output frameset queue is full, drop oldest frameset! [**585 logs in 20790ms, last: 22:36:19.817420**]
+[07/07 22:36:33.079917][info][144469][LinuxUsbPal.cpp:334] Create PollingDeviceWatcher!
+[07/07 22:36:33.079937][info][144469][DeviceManager.cpp:25] Current found device(s): (1)
+[07/07 22:36:33.079939][info][144469][DeviceManager.cpp:34] 	- Name: FemtoBolt, PID: 0x066b, SN/ID: CL8L56301JF, Connection: USB3.1
+[07/07 22:36:33.079941][info][144469][DeviceManager.cpp:405] Enable net device enumeration: true
+[07/07 22:36:34.082543][info][144469][DeviceManager.cpp:25] Current device(s) list: (1)
+[07/07 22:36:34.082558][info][144469][DeviceManager.cpp:34] 	- Name: FemtoBolt, PID: 0x066b, SN/ID: CL8L56301JF, Connection: USB3.1
+[07/07 22:36:34.426695][info][144469][DeviceManager.cpp:199] Device created successfully! Name: Femto Bolt, PID: 0x066b, SN/ID: CL8L56301JF FW: 1.1.3
+[07/07 22:36:34.426716][info][144469][Pipeline.cpp:54] [CL8L56301JF] Pipeline created with device: {name: Femto Bolt, sn: CL8L56301JF}, @0x61CF47F10320
+[07/07 22:36:34.427224][info][144469][RawPhaseStreamer.cpp:482] Succeed to load depth engine plugin
+[07/07 22:36:40.456768][info][144655][RawPhaseStreamer.cpp:512] initNvramData: metadataHeader.size: 0, metadataHeader.width: 0, metadataHeader.height: 0
+[07/07 22:36:40.456958][info][144655][RawPhaseStreamer.cpp:512] initNvramData: metadataHeader.size: 0, metadataHeader.width: 0, metadataHeader.height: 0
+[07/07 22:36:40.458694][error][144655][RawPhaseStreamer.cpp:504] Frame data size error: 786480
+[07/07 22:36:40.460962][info][144655][RawPhaseStreamer.cpp:512] initNvramData: metadataHeader.size: 486496, metadataHeader.width: 0, metadataHeader.height: 0
+[07/07 22:36:40.900880][info][144469][Pipeline.cpp:228] [CL8L56301JF] Check and set config done!
+[07/07 22:36:40.900888][info][144469][Pipeline.cpp:266] [CL8L56301JF] Try to start streams!
+[07/07 22:36:40.900892][info][144469][VideoSensor.cpp:58] [CL8L56301JF] Try to start stream: {type: Depth, format: Y16, width: 640, height: 576, fps: 30}
+[07/07 22:36:40.900896][info][144469][SensorBase.cpp:210] [CL8L56301JF] Stream state changed from STOPPED to STARTING@Depth
+[07/07 22:36:40.900898][info][144469][VideoSensor.cpp:127] [CL8L56301JF] Start backend stream: {type: Depth, format: Y16, width: 640, height: 576, fps: 30}
+[07/07 22:36:40.983120][info][144469][VideoSensor.cpp:58] [CL8L56301JF] Try to start stream: {type: IR, format: Y16, width: 640, height: 576, fps: 30}
+[07/07 22:36:40.983123][info][144469][SensorBase.cpp:210] [CL8L56301JF] Stream state changed from STOPPED to STARTING@IR
+[07/07 22:36:40.983125][info][144469][VideoSensor.cpp:127] [CL8L56301JF] Start backend stream: {type: IR, format: Y16, width: 640, height: 576, fps: 30}
+[07/07 22:36:40.983126][info][144469][Pipeline.cpp:293] [CL8L56301JF] Start streams done!
+[07/07 22:36:40.983127][info][144469][Pipeline.cpp:250] [CL8L56301JF] Pipeline start done!
+[07/07 22:36:42.983278][warning][144469][Pipeline.cpp:335] [CL8L56301JF] Wait for frame timeout, you can try to increase the wait time! current timeout=2000
+[07/07 22:36:46.983479][warning][144469][Pipeline.cpp:335] [CL8L56301JF] Wait for frame timeout, you can try to increase the wait time! current timeout=2000 [**2 logs in 4000ms**]
+[07/07 22:36:47.009318][error][144675][RawPhaseStreamer.cpp:267] Frame data size error: rawFrameSize: 5496869772, frameDataSize: 2341656, nRows: 25183
+[07/07 22:36:47.047123][info][144675][SensorBase.cpp:210] [CL8L56301JF] Stream state changed from STARTING to STREAMING@IR
+[07/07 22:36:47.047304][info][144675][SensorBase.cpp:210] [CL8L56301JF] Stream state changed from STARTING to STREAMING@Depth
+[07/07 22:36:47.067860][warning][144675][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: TimestampAnomalyDetector.cpp(63)
+ - msg: Timestamp anomaly detected, timestamp: 456801820909, cacheTimestamp: 456796109952 ,currentDiff: 5710957, maxValidTimestampDiff: 5000000
+ - type: UNKNOWN
+ - status: 101
+[07/07 22:36:47.067983][warning][144675][SensorBase.cpp:432] [CL8L56301JF] Execute failure! A libobsensor_exception has occurred!
+ - where: SensorBase.cpp(432):outputFrame
+ - msg: Timestamp anomaly detected, timestamp: 456801820909, cacheTimestamp: 456796109952 ,currentDiff: 5710957, maxValidTimestampDiff: 5000000
+ - type: N11libobsensor21recoverable_exceptionE
+ - status: 101
+[07/07 22:36:47.067995][error][144675][SensorBase.cpp:432] [CL8L56301JF] Timestamp anomaly detected, frame: 456801820909, sensor: IR
+[07/07 22:36:47.068152][warning][144675][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: TimestampAnomalyDetector.cpp(63)
+ - msg: Timestamp anomaly detected, timestamp: 456801820909, cacheTimestamp: 456796109952 ,currentDiff: 5710957, maxValidTimestampDiff: 5000000
+ - type: UNKNOWN
+ - status: 101
+[07/07 22:36:47.068160][warning][144675][SensorBase.cpp:432] [CL8L56301JF] Execute failure! A libobsensor_exception has occurred!
+ - where: SensorBase.cpp(432):outputFrame
+ - msg: Timestamp anomaly detected, timestamp: 456801820909, cacheTimestamp: 456796109952 ,currentDiff: 5710957, maxValidTimestampDiff: 5000000
+ - type: N11libobsensor21recoverable_exceptionE
+ - status: 101
+[07/07 22:36:47.068162][error][144675][SensorBase.cpp:432] [CL8L56301JF] Timestamp anomaly detected, frame: 456801820909, sensor: Depth
+[07/07 22:36:47.416879][warning][144699][Pipeline.cpp:324] [CL8L56301JF] Output frameset queue is full, drop oldest frameset!
+[07/07 22:36:50.437696][warning][144699][Pipeline.cpp:324] [CL8L56301JF] Output frameset queue is full, drop oldest frameset! [**91 logs in 3020ms**]
+[07/07 22:36:52.065046][info][144675][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.888800fps
+[07/07 22:36:52.065093][info][144698][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.689516fps
+[07/07 22:36:52.065097][info][144675][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.888800fps
+[07/07 22:36:52.065126][info][144699][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.689516fps
+[07/07 22:36:56.447429][warning][144699][Pipeline.cpp:324] [CL8L56301JF] Output frameset queue is full, drop oldest frameset! [**180 logs in 6009ms**]
+[07/07 22:36:57.078252][info][144675][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.121683fps
+[07/07 22:36:57.078300][info][144675][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.121683fps
+[07/07 22:36:57.078311][info][144698][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.121683fps
+[07/07 22:36:57.078343][info][144699][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.121683fps
+[07/07 22:37:02.092093][info][144675][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.115677fps
+[07/07 22:37:02.092128][info][144675][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.115677fps
+[07/07 22:37:02.092145][info][144698][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.115677fps
+[07/07 22:37:02.092174][info][144699][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.115677fps
+[07/07 22:37:07.105602][info][144675][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.121683fps
+[07/07 22:37:07.105636][info][144675][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.121683fps
+[07/07 22:37:07.105653][info][144698][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.121683fps
+[07/07 22:37:07.105665][info][144699][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.115677fps
+[07/07 22:37:08.466389][warning][144699][Pipeline.cpp:324] [CL8L56301JF] Output frameset queue is full, drop oldest frameset! [**362 logs in 12018ms**]
+[07/07 22:37:12.118149][info][144675][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.121683fps
+[07/07 22:37:12.118185][info][144675][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.121683fps
+[07/07 22:37:12.118201][info][144698][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.121683fps
+[07/07 22:37:12.118213][info][144699][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.127693fps
+[07/07 22:37:17.131364][info][144675][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.121683fps
+[07/07 22:37:17.131393][info][144698][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.121683fps
+[07/07 22:37:17.131403][info][144675][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.121683fps
+[07/07 22:37:17.131423][info][144699][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.121683fps
+[07/07 22:37:22.144578][info][144675][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.121683fps
+[07/07 22:37:22.144621][info][144675][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.121683fps
+[07/07 22:37:22.144631][info][144698][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.121683fps
+[07/07 22:37:22.144637][info][144699][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.121683fps
+[07/07 22:37:27.157416][info][144675][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.121683fps
+[07/07 22:37:27.157460][info][144675][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.121683fps
+[07/07 22:37:27.157467][info][144698][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.121683fps
+[07/07 22:37:27.157497][info][144699][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.121683fps
+[07/07 22:37:32.174242][info][144675][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.097666fps
+[07/07 22:37:32.174275][info][144698][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.097666fps
+[07/07 22:37:32.174284][info][144675][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.097666fps
+[07/07 22:37:32.174300][info][144699][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.097666fps
+[07/07 22:37:32.471965][warning][144699][Pipeline.cpp:324] [CL8L56301JF] Output frameset queue is full, drop oldest frameset! [**722 logs in 24005ms**]
+[07/07 22:37:37.187623][info][144675][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.121683fps
+[07/07 22:37:37.187661][info][144698][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.115677fps
+[07/07 22:37:37.187682][info][144675][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.115677fps
+[07/07 22:37:37.187708][info][144699][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.115677fps
+[07/07 22:37:42.200225][info][144675][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.121683fps
+[07/07 22:37:42.200266][info][144675][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.127693fps
+[07/07 22:37:42.200275][info][144698][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.127693fps
+[07/07 22:37:42.200289][info][144699][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.127693fps
+[07/07 22:37:47.213183][info][144675][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.121683fps
+[07/07 22:37:47.213222][info][144675][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.121683fps
+[07/07 22:37:47.213242][info][144698][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.121683fps
+[07/07 22:37:47.213256][info][144699][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.121683fps
+[07/07 22:37:52.226091][info][144675][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.121683fps
+[07/07 22:37:52.226139][info][144698][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.121683fps
+[07/07 22:37:52.226142][info][144675][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.121683fps
+[07/07 22:37:52.226168][info][144699][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.121683fps
+[07/07 22:37:57.238027][info][144675][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.127693fps
+[07/07 22:37:57.238060][info][144698][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.127693fps
+[07/07 22:37:57.238069][info][144675][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.127693fps
+[07/07 22:37:57.238084][info][144699][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.127693fps
+[07/07 22:38:02.252416][info][144675][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.115677fps
+[07/07 22:38:02.252447][info][144698][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.115677fps
+[07/07 22:38:02.252448][info][144675][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.115677fps
+[07/07 22:38:02.252466][info][144699][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.115677fps
+[07/07 22:38:07.266119][info][144675][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.115677fps
+[07/07 22:38:07.266146][info][144698][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.115677fps
+[07/07 22:38:07.266155][info][144675][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.115677fps
+[07/07 22:38:07.266176][info][144699][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.115677fps
+[07/07 22:38:12.278684][info][144675][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.121683fps
+[07/07 22:38:12.278706][info][144698][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.121683fps
+[07/07 22:38:12.278713][info][144675][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.121683fps
+[07/07 22:38:12.278725][info][144699][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.121683fps
+[07/07 22:38:17.293950][info][144675][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.109673fps
+[07/07 22:38:17.294000][info][144675][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.109673fps
+[07/07 22:38:17.294003][info][144698][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.109673fps
+[07/07 22:38:17.294018][info][144699][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.109673fps
+[07/07 22:38:20.481038][warning][144699][Pipeline.cpp:324] [CL8L56301JF] Output frameset queue is full, drop oldest frameset! [**1446 logs in 48009ms**]
+[07/07 22:38:22.307451][info][144675][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.121683fps
+[07/07 22:38:22.307476][info][144698][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.121683fps
+[07/07 22:38:22.307479][info][144675][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.121683fps
+[07/07 22:38:22.307491][info][144699][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.121683fps
+[07/07 22:38:27.320742][info][144675][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.115677fps
+[07/07 22:38:27.320771][info][144698][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.115677fps
+[07/07 22:38:27.320790][info][144675][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.115677fps
+[07/07 22:38:27.320838][info][144699][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.115677fps
+[07/07 22:38:32.334727][info][144675][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.115677fps
+[07/07 22:38:32.334757][info][144698][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.115677fps
+[07/07 22:38:32.334775][info][144675][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.115677fps
+[07/07 22:38:32.334788][info][144699][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.115677fps
+[07/07 22:38:37.348082][info][144675][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.121683fps
+[07/07 22:38:37.348112][info][144698][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.121683fps
+[07/07 22:38:37.348129][info][144675][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.121683fps
+[07/07 22:38:37.348175][info][144699][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.121683fps
+[07/07 22:38:42.361822][info][144675][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.115677fps
+[07/07 22:38:42.361851][info][144698][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.115677fps
+[07/07 22:38:42.361856][info][144675][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.115677fps
+[07/07 22:38:42.361872][info][144699][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.115677fps
+[07/07 22:38:47.375647][info][144675][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.121683fps
+[07/07 22:38:47.375683][info][144698][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.115677fps
+[07/07 22:38:47.375692][info][144675][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.115677fps
+[07/07 22:38:47.375708][info][144699][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.115677fps
+[07/07 22:38:52.388971][info][144675][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.115677fps
+[07/07 22:38:52.389000][info][144698][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.121683fps
+[07/07 22:38:52.389018][info][144675][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.121683fps
+[07/07 22:38:52.389035][info][144699][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.121683fps
+[07/07 22:38:57.402778][info][144675][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.115677fps
+[07/07 22:38:57.402806][info][144698][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.115677fps
+[07/07 22:38:57.402825][info][144675][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.115677fps
+[07/07 22:38:57.402841][info][144699][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.115677fps
+[07/07 22:39:02.416509][info][144675][VideoSensor.cpp:153] [CL8L56301JF] IR backend frame callback, frameRate=30.121683fps
+[07/07 22:39:02.416549][info][144698][SensorBase.cpp:379] [CL8L56301JF] IR Streaming... frameRate=30.121683fps
+[07/07 22:39:02.416559][info][144675][VideoSensor.cpp:153] [CL8L56301JF] Depth backend frame callback, frameRate=30.121683fps
+[07/07 22:39:02.416587][info][144699][SensorBase.cpp:379] [CL8L56301JF] Depth Streaming... frameRate=30.121683fps
+[07/07 22:39:03.998268][info][144469][Pipeline.cpp:367] [CL8L56301JF] Try to stop pipeline!
+[07/07 22:39:03.998278][info][144469][Pipeline.cpp:343] [CL8L56301JF] Try to stop streams!
+[07/07 22:39:03.998288][info][144469][SensorBase.cpp:210] [CL8L56301JF] Stream state changed from STREAMING to STOPPING@IR
+[07/07 22:39:03.998292][info][144469][SensorBase.cpp:210] [CL8L56301JF] Stream state changed from STOPPING to STOPPED@IR
+[07/07 22:39:03.998345][info][144469][Pipeline.cpp:357] [CL8L56301JF] Sensor stream stopped, sensorType=IR
+[07/07 22:39:03.998347][info][144469][SensorBase.cpp:210] [CL8L56301JF] Stream state changed from STREAMING to STOPPING@Depth
+[07/07 22:39:04.642085][info][144469][SensorBase.cpp:210] [CL8L56301JF] Stream state changed from STOPPING to STOPPED@Depth
+[07/07 22:39:04.642146][info][144469][Pipeline.cpp:357] [CL8L56301JF] Sensor stream stopped, sensorType=Depth
+[07/07 22:39:04.642148][info][144469][Pipeline.cpp:363] [CL8L56301JF] Stop streams done!
+[07/07 22:39:04.642157][info][144469][Pipeline.cpp:392] [CL8L56301JF] Stop pipeline done!
+[07/07 22:39:04.642186][info][144469][Pipeline.cpp:65] [CL8L56301JF] Pipeline destroyed! @0x61CF47F10320
+[07/07 22:39:04.649651][info][144469][ObLibuvcDevicePort.cpp:87] uvc_close done.
+[07/07 22:39:04.649653][info][144469][ObLibuvcDevicePort.cpp:88] ~ObLibuvcDevicePort done
+[07/07 22:39:04.649672][info][144469][SensorBase.cpp:47] [CL8L56301JF] SensorBase is destroyed
+[07/07 22:39:04.649677][info][144469][SensorBase.cpp:47] [CL8L56301JF] SensorBase is destroyed
+[07/07 22:39:04.656491][info][144469][ObLibuvcDevicePort.cpp:87] uvc_close done.
+[07/07 22:39:04.656491][info][144469][ObLibuvcDevicePort.cpp:88] ~ObLibuvcDevicePort done
+[07/07 22:39:05.296327][warning][145050][Pipeline.cpp:324] [CL8L56301JF] Output frameset queue is full, drop oldest frameset! [**1310 logs in 44815ms, last: 22:39:03.975819**]
