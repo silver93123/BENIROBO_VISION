@@ -40,7 +40,7 @@ class PipelineMonitorPanel(QWidget):
 
     def __init__(self) -> None:
         super().__init__()
-        self.setStyleSheet(f"background:{BG_WHITE}; border-left:1px solid {BORDER_LT};")
+        # self.setStyleSheet(f"background:{BG_WHITE}; border-left:1px solid {BORDER_LT};")
         self.setFixedWidth(300)
 
         v = QVBoxLayout(self)
@@ -53,7 +53,7 @@ class PipelineMonitorPanel(QWidget):
         self._lbl.setAlignment(Qt.AlignmentFlag.AlignTop | Qt.AlignmentFlag.AlignLeft)
         self._lbl.setStyleSheet(
             f"background:transparent; color:{TEXT_PRI};"
-            " font-family:'D2Coding','Consolas','Monospace'; font-size:11px;"
+            " font-family:'D2Coding','Consolas','Monospace'; font-size:13px;"
         )
         v.addWidget(self._lbl)
         v.addStretch()
@@ -124,7 +124,7 @@ class PipelineMonitorPanel(QWidget):
 
         if not picks:
             rows.append(f"&nbsp;&nbsp;<span style='color:{TEXT_PRI};'>No objects detected</span>")
-        else:
+        else: 
             palette = ["#B3261E", "#1E7A34", "#1A4FCC",
                        "#0E7C9E", "#8E1A6E", "#7A6A00"]
             for i, pk in enumerate(picks):
@@ -143,8 +143,17 @@ class PipelineMonitorPanel(QWidget):
                     f"&nbsp;&nbsp;<span style='color:{fc}; font-weight:600;'>ICP fit&nbsp;: {fit:.3f}</span>",
                 ]
 
-        self._lbl.setText("<br>".join(rows))
-
+        # self._lbl.setText("<br>".join(rows))
+        self._lbl.setStyleSheet("""
+            padding-left: 15px; 
+            line-height: 1.3;
+        """)
+        
+        # 2. 💡 [핵심] 그냥 합치지 않고, 각 rows의 항목들을 블록 단위(div)로 감싸서 합쳐줍니다.
+        # 이렇게 하면 <br>처럼 무식하게 넓은 공백을 만들지 않으면서도, 정석대로 줄바꿈이 딱딱 일어납니다.
+        formatted_html = "".join(f"<div>{row}</div>" for row in rows)
+        
+        self._lbl.setText(formatted_html)
 
 # ══════════════════════════════════════════════════════════════════
 # RunPage

@@ -186,7 +186,7 @@ class TitleBar(QWidget):
     def __init__(self) -> None:
         super().__init__()
         self.setFixedHeight(48)
-        self.setStyleSheet(f"background:{BG_WHITE};")
+        # self.setStyleSheet(f"background:{BG_WHITE};")
         h = QHBoxLayout(self)
         h.setContentsMargins(16, 0, 16, 0)
         h.setSpacing(0)
@@ -199,16 +199,16 @@ class TitleBar(QWidget):
         h.addStretch()
 
         status_w = QWidget()
-        status_w.setStyleSheet(f"background:{BG_WHITE};")
+        # status_w.setStyleSheet(f"background:{BG_WHITE};")
         sv = QVBoxLayout(status_w)
-        sv.setContentsMargins(10, 4, 10, 4)
+        sv.setContentsMargins(10, 0, 10, 0)
         sv.setSpacing(4)
 
         btn_row = QWidget()
-        btn_row.setStyleSheet(f"background:{BG_WHITE};")
+        # btn_row.setStyleSheet(f"background:{BG_WHITE};")
         brh = QHBoxLayout(btn_row)
         brh.setContentsMargins(0, 0, 0, 0)
-        brh.setSpacing(6)
+        brh.setSpacing(3)
         btn_res = apply_btn("결과 폴더", TEXT_SEC)
         btn_res.setFixedHeight(20)
         btn_log = apply_btn("로그 파일", TEXT_SEC)
@@ -220,18 +220,32 @@ class TitleBar(QWidget):
         brh.addWidget(btn_log)
         sv.addWidget(btn_row)
 
+        # ind_h = QHBoxLayout()
+        # ind_h.setContentsMargins(0, 0, 0, 0)
+        # ind_h.setSpacing(1)
+        # self._ind: dict[str, QLabel] = {}
+        # for key, color in [("CAM", BRAND), ("IP", SUCCESS),
+        #                     ("RUNNING", TEXT_DIM), ("⚠", WARN)]:
+        #     lbl = QLabel(f"● {key}")
+        #     lbl.setStyleSheet(f"color:{color}; font-size:10px; font-weight:600;")
+        #     self._ind[key] = lbl
+        #     ind_h.addWidget(lbl)
+
         ind_h = QHBoxLayout()
         ind_h.setContentsMargins(0, 0, 0, 0)
-        ind_h.setSpacing(8)
+        ind_h.setSpacing(6) 
+        ind_h.addStretch()
         self._ind: dict[str, QLabel] = {}
+
         for key, color in [("CAM", BRAND), ("IP", SUCCESS),
                             ("RUNNING", TEXT_DIM), ("⚠", WARN)]:
-            lbl = QLabel(f"● {key}")
+            lbl = QLabel(f"● {key}") # 기호와 글자 사이 공백을 두고 싶다면 "● " 유지
             lbl.setStyleSheet(f"color:{color}; font-size:10px; font-weight:600;")
             self._ind[key] = lbl
             ind_h.addWidget(lbl)
+        
         inner = QWidget()
-        inner.setStyleSheet(f"background:{BG_WHITE};")
+        # inner.setStyleSheet(f"background:{BG_WHITE};")
         inner.setLayout(ind_h)
         sv.addWidget(inner)
         h.addWidget(status_w)
