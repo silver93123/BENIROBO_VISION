@@ -122,6 +122,9 @@ class PipelineMonitorPanel(QWidget):
         )
         rows.append(f"<hr style='border:0.5px solid {BORDER_LT};'>")
 
+        # 높이포인트 Z 표시용 노란색 (밝은 배경에서 잘 보이는 금색 계열)
+        HEIGHT_Z_COLOR = "#B8860B"   # DarkGoldenrod — 흰 배경에서 노란색 가독성 확보
+
         if not picks:
             rows.append(f"&nbsp;&nbsp;<span style='color:{TEXT_PRI};'>No objects detected</span>")
         else: 
@@ -133,11 +136,26 @@ class PipelineMonitorPanel(QWidget):
                 fit = pk["icp_fitness"]
                 ci  = palette[i % len(palette)]
                 fc  = SUCCESS if fit >= 0.7 else "#B36B00" if fit >= 0.5 else DANGER
+
+                # ── 높이포인트 Z 값 추출 ────────────────────────────────────────
+                hp_dict  = pk.get("height_point")
+                if hp_dict is not None:
+                    hz          = hp_dict["position_mm"][2]
+                    is_fallback = hp_dict.get("z_is_fallback", False)
+                    fb_mark     = "<sup style='color:#999;'>?</sup>" if is_fallback else ""
+                    h_tag = (
+                        f"&nbsp;<span style='color:{HEIGHT_Z_COLOR}; font-weight:700;'>"
+                        f"({hz:+.2f}){fb_mark}</span>"
+                    )
+                else:
+                    h_tag = ""
+
                 rows += [
                     f"<hr style='border:0.5px solid {BORDER_LT};'>",
                     f"&nbsp;<span style='color:{ci}; font-weight:700;'>Obj #{i}</span>",
                     f"&nbsp;&nbsp;<span style='color:{TEXT_PRI};'>X= {pp[0]:+8.2f}  Y= {pp[1]:+8.2f}</span>",
-                    f"&nbsp;&nbsp;<span style='color:{TEXT_PRI};'>Z= {pp[2]:+8.2f} mm</span>",
+                    # Z 픽포인트 값 + 노란색 높이포인트 Z 괄호 표시
+                    f"&nbsp;&nbsp;<span style='color:{TEXT_PRI};'>Z= {pp[2]:+8.2f} mm</span>{h_tag}",
                     f"&nbsp;&nbsp;<span style='color:{TEXT_PRI};'>R= {deg['roll_deg']:+7.2f}  P= {deg['pitch_deg']:+7.2f}</span>",
                     f"&nbsp;&nbsp;<span style='color:{TEXT_PRI};'>Yaw= {deg['yaw_deg']:+7.2f} deg</span>",
                     f"&nbsp;&nbsp;<span style='color:{fc}; font-weight:600;'>ICP fit&nbsp;: {fit:.3f}</span>",
