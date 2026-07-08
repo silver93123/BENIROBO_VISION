@@ -12,8 +12,8 @@ detection:
   min_points_per_instance: 99
   outlier_nb_neighbors: 20
   outlier_std_ratio: 1.5
-  rtmdet_checkpoint: /home/silver/binpicking_vision/BENIROBO/work_dirs/rtmdet-ins_bracket_v1/best_coco_bbox_mAP_epoch_50.pth
-  rtmdet_config: /home/silver/binpicking_vision/BENIROBO/configs/rtmdet-ins_bracket.py
+  rtmdet_checkpoint: /home/silver/binpicking_vision/BENIROBO/models/best_coco_bbox_mAP_epoch_50.pth
+  rtmdet_config: /home/silver/binpicking_vision/BENIROBO/models/rtmdet-ins_bracket.py
   score_threshold: 0.3
   tcp_host: 0.0.0.0
   tcp_port: 29999

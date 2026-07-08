@@ -1,6 +1,6 @@
-auto_scale_lr = dict(base_batch_size=16, enable=False)
+auto_scale_lr = dict(base_batch_size=256, enable=False)
 backend_args = None
-base_lr = 0.004
+base_lr = 0.0001
 checkpoint = 'https://download.openmmlab.com/mmdetection/v3.0/rtmdet/cspnext_rsb_pretrain/cspnext-tiny_imagenet_600e.pth'
 custom_hooks = [
     dict(
@@ -58,11 +58,13 @@ custom_hooks = [
         ],
         type='PipelineSwitchHook'),
 ]
-data_root = 'data/coco/'
+data_root = '/home/silver/binpicking_vision/FINE_RTMDet/data/dataset_train/20260520_193909/'
 dataset_type = 'CocoDataset'
 default_hooks = dict(
-    checkpoint=dict(interval=10, max_keep_ckpts=3, type='CheckpointHook'),
-    logger=dict(interval=50, type='LoggerHook'),
+    checkpoint=dict(
+        interval=10, max_keep_ckpts=3, save_best='auto',
+        type='CheckpointHook'),
+    logger=dict(interval=5, type='LoggerHook'),
     param_scheduler=dict(type='ParamSchedulerHook'),
     sampler_seed=dict(type='DistSamplerSeedHook'),
     timer=dict(type='IterTimerHook'),
@@ -87,10 +89,18 @@ img_scales = [
     ),
 ]
 interval = 10
-load_from = None
+load_from = '/home/silver/binpicking_vision/FINE_RTMDet/work_dirs/rtmdet-ins_bracket_v1/best_coco_bbox_mAP_epoch_50.pth'
 log_level = 'INFO'
 log_processor = dict(by_epoch=True, type='LogProcessor', window_size=50)
-max_epochs = 300
+max_epochs = 50
+metainfo = dict(
+    classes=('bracket', ), palette=[
+        (
+            220,
+            20,
+            60,
+        ),
+    ])
 model = dict(
     backbone=dict(
         act_cfg=dict(inplace=True, type='SiLU'),
@@ -126,7 +136,7 @@ model = dict(
         loss_mask=dict(
             eps=5e-06, loss_weight=2.0, reduction='mean', type='DiceLoss'),
         norm_cfg=dict(requires_grad=True, type='SyncBN'),
-        num_classes=80,
+        num_classes=1,
         pred_kernel_size=1,
         share_conv=True,
         stacked_convs=2,
@@ -171,33 +181,40 @@ model = dict(
         pos_weight=-1),
     type='RTMDet')
 optim_wrapper = dict(
-    optimizer=dict(lr=0.004, type='AdamW', weight_decay=0.05),
+    optimizer=dict(lr=0.0001, type='AdamW', weight_decay=0.05),
     paramwise_cfg=dict(
         bias_decay_mult=0, bypass_duplicate=True, norm_decay_mult=0),
     type='OptimWrapper')
 param_scheduler = [
     dict(
-        begin=0, by_epoch=False, end=1000, start_factor=1e-05,
-        type='LinearLR'),
+        begin=0, by_epoch=False, end=100, start_factor=1e-05, type='LinearLR'),
     dict(
-        T_max=150,
-        begin=150,
+        T_max=25,
+        begin=25,
         by_epoch=True,
         convert_to_iter_based=True,
-        end=300,
-        eta_min=0.0002,
+        end=50,
+        eta_min=5e-06,
         type='CosineAnnealingLR'),
 ]
 resume = False
 stage2_num_epochs = 20
 test_cfg = dict(type='TestLoop')
 test_dataloader = dict(
-    batch_size=5,
+    batch_size=1,
     dataset=dict(
-        ann_file='annotations/instances_val2017.json',
+        ann_file='annotations/instances_Train.json',
         backend_args=None,
-        data_prefix=dict(img='val2017/'),
-        data_root='data/coco/',
+        data_prefix=dict(img='intensity/'),
+        data_root=
+        '/home/silver/binpicking_vision/FINE_RTMDet/data/dataset_train/20260520_193909/',
+        metainfo=dict(classes=('bracket', ), palette=[
+            (
+                220,
+                20,
+                60,
+            ),
+        ]),
         pipeline=[
             dict(backend_args=None, type='LoadImageFromFile'),
             dict(keep_ratio=True, scale=(
@@ -229,11 +246,12 @@ test_dataloader = dict(
         test_mode=True,
         type='CocoDataset'),
     drop_last=False,
-    num_workers=10,
+    num_workers=2,
     persistent_workers=True,
     sampler=dict(shuffle=False, type='DefaultSampler'))
 test_evaluator = dict(
-    ann_file='data/coco/annotations/instances_val2017.json',
+    ann_file=
+    '/home/silver/binpicking_vision/FINE_RTMDet/data/dataset_train/20260520_193909/annotations/instances_Train.json',
     backend_args=None,
     format_only=False,
     metric=[
@@ -278,18 +296,27 @@ train_cfg = dict(
             1,
         ),
     ],
-    max_epochs=300,
+    max_epochs=50,
     type='EpochBasedTrainLoop',
     val_interval=10)
 train_dataloader = dict(
     batch_sampler=None,
-    batch_size=32,
+    batch_size=2,
     dataset=dict(
-        ann_file='annotations/instances_train2017.json',
+        ann_file=
+        '/home/silver/binpicking_vision/FINE_RTMDet/data/dataset/20260616_171329/annotations/instances_Train.json',
         backend_args=None,
-        data_prefix=dict(img='train2017/'),
-        data_root='data/coco/',
+        data_prefix=dict(img='intensity/'),
+        data_root=
+        '/home/silver/binpicking_vision/FINE_RTMDet/data/dataset/20260616_171329/',
         filter_cfg=dict(filter_empty_gt=True, min_size=32),
+        metainfo=dict(classes=('bracket', ), palette=[
+            (
+                220,
+                20,
+                60,
+            ),
+        ]),
         pipeline=[
             dict(backend_args=None, type='LoadImageFromFile'),
             dict(
@@ -359,7 +386,7 @@ train_dataloader = dict(
             dict(type='PackDetInputs'),
         ],
         type='CocoDataset'),
-    num_workers=10,
+    num_workers=2,
     persistent_workers=True,
     pin_memory=True,
     sampler=dict(shuffle=True, type='DefaultSampler'))
@@ -529,12 +556,21 @@ tta_pipeline = [
 ]
 val_cfg = dict(type='ValLoop')
 val_dataloader = dict(
-    batch_size=5,
+    batch_size=1,
     dataset=dict(
-        ann_file='annotations/instances_val2017.json',
+        ann_file=
+        '/home/silver/binpicking_vision/FINE_RTMDet/data/dataset/20260616_171329/annotations/instances_Train.json',
         backend_args=None,
-        data_prefix=dict(img='val2017/'),
-        data_root='data/coco/',
+        data_prefix=dict(img='intensity/'),
+        data_root=
+        '/home/silver/binpicking_vision/FINE_RTMDet/data/dataset/20260616_171329/',
+        metainfo=dict(classes=('bracket', ), palette=[
+            (
+                220,
+                20,
+                60,
+            ),
+        ]),
         pipeline=[
             dict(backend_args=None, type='LoadImageFromFile'),
             dict(keep_ratio=True, scale=(
@@ -566,11 +602,12 @@ val_dataloader = dict(
         test_mode=True,
         type='CocoDataset'),
     drop_last=False,
-    num_workers=10,
+    num_workers=2,
     persistent_workers=True,
     sampler=dict(shuffle=False, type='DefaultSampler'))
 val_evaluator = dict(
-    ann_file='data/coco/annotations/instances_val2017.json',
+    ann_file=
+    '/home/silver/binpicking_vision/FINE_RTMDet/data/dataset/20260616_171329/annotations/instances_Train.json',
     backend_args=None,
     format_only=False,
     metric=[
@@ -592,3 +629,4 @@ visualizer = dict(
     vis_backends=[
         dict(type='LocalVisBackend'),
     ])
+work_dir = '/home/silver/binpicking_vision/FINE_RTMDet/work_dirs/rtmdet-ins_bracket_v1'
