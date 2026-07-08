@@ -20,6 +20,10 @@ detection:
   voxel_size_cad_mm: 2.0
   voxel_size_scene_mm: 3.0
   xyz_max_mm: 2000
+paths:
+  backend_root: /home/silver/binpicking_vision/BENIROBO
+  log_dir: /home/silver/binpicking_vision/BENIROBO/data
+  out_dir: /home/silver/binpicking_vision/BENIROBO/data/captures/live/results
 pick_point:
   CAD_PICK_LOCAL:
   - -0.01306

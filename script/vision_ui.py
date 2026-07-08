@@ -43,7 +43,7 @@ from styles          import (
     TEXT_PRI, TEXT_SEC, WARN,
     apply_btn, hline, tab_btn_style, vline,
 )
-from pages           import RunPage, CameraPage, DetectionPage, PickPointPage
+from pages           import RunPage, CameraPage, DetectionPage, PickPointPage, SettingPage
 from app_state       import AppState
 from ui_bridge       import UIBridge
 from camera_session  import CameraSession
@@ -428,14 +428,15 @@ class CenterStack(QStackedWidget):
         self.detection_page = DetectionPage()
         self.cam_page       = CameraPage()
         self.pick_page      = PickPointPage()
+        self.setting_page   = SettingPage()
 
         self.addWidget(self.run_page)        # 0: Run
         self.addWidget(self.detection_page)  # 1: Detection
         self.addWidget(self.cam_page)        # 2: Camera
         self.addWidget(self._placeholder("Calibration  설정 화면"))   # 3
         self.addWidget(self.pick_page)       # 4: Pick Point
-        for name in TAB_NAMES[5:]:
-            self.addWidget(self._placeholder(f"{name}  설정 화면"))
+        self.addWidget(self._placeholder("I/O  설정 화면"))           # 5
+        self.addWidget(self.setting_page)    # 6: Setting
 
     def switch_tab(self, idx: int) -> None:
         self.setCurrentIndex(idx)
@@ -533,7 +534,7 @@ class MainWindow(QMainWindow):
 
         # 상태
         self._running       = False
-        self._state         = AppState()
+        self._state         = AppState(backend_root=BACKEND_ROOT)
         self._cam_session   = CameraSession()   # 앱 전체 단일 보유
         self._pipeline:     PipelineRunner | None = None
 
@@ -637,6 +638,11 @@ class MainWindow(QMainWindow):
             self._on_detection_config_applied
         )
 
+        # Setting 탭
+        self.center.setting_page.config_applied.connect(
+            self._on_setting_config_applied
+        )
+
         # Run 탭 사이드 버튼
         run_page = self.side._stack.widget(0)
         action_map = {
@@ -719,7 +725,10 @@ class MainWindow(QMainWindow):
             ),
             tcp_host = det["tcp_host"],
             tcp_port = det["tcp_port"],
-            out_dir  = Path(BACKEND_ROOT) / "data" / "captures" / "live",
+            out_dir  = Path(
+                self._state.applied_paths.get("out_dir")
+                or str(Path(BACKEND_ROOT) / "data" / "captures" / "live")
+            ),
         )
 
         self._running = True
@@ -800,6 +809,16 @@ class MainWindow(QMainWindow):
             f"Detection 설정 적용: score≥{d.get('score_threshold')}  "
             f"ICP fitness≥{d.get('icp_fitness_threshold')}  "
             f"device={d.get('device')}",
+            "OK",
+        )
+        self._persist_config()
+
+    def _on_setting_config_applied(self, cfg: dict) -> None:
+        self._state.update_paths(cfg)
+        paths = cfg.get("paths", {})
+        self.log.push(
+            f"경로 설정 적용 — 결과: {paths.get('out_dir')}  "
+            f"로그: {paths.get('log_dir')}",
             "OK",
         )
         self._persist_config()
@@ -889,17 +908,22 @@ class MainWindow(QMainWindow):
         self._st_lbl.setStyleSheet(f"color:{TEXT_PRI}; font-size:10px;")
 
     def _on_open_results_folder(self) -> None:
-        path = os.path.join(
-            BACKEND_ROOT, "data", "captures", "live", "results"
+        base = (
+            self._state.applied_paths.get("out_dir")
+            or str(Path(BACKEND_ROOT) / "data" / "captures" / "live")
         )
+        path = os.path.join(base, "results")
         os.makedirs(path, exist_ok=True)
         QDesktopServices.openUrl(QUrl.fromLocalFile(path))
         self.log.push(f"결과 폴더 열기: {path}", "INFO")
 
     def _on_open_log_file(self) -> None:
-        path = os.path.join(
-            BACKEND_ROOT, "data", "captures", "live", "binpicking.log"
+        log_dir = (
+            self._state.applied_paths.get("log_dir")
+            or self._state.applied_paths.get("out_dir")
+            or str(Path(BACKEND_ROOT) / "data" / "captures" / "live")
         )
+        path = os.path.join(log_dir, "binpicking.log")
         if not os.path.exists(path):
             self.log.push(f"로그 파일이 아직 없습니다: {path}", "WARN")
             return
@@ -913,6 +937,7 @@ class MainWindow(QMainWindow):
             "camera":    self.center.cam_page.get_config().get("camera", {}),
             "detection": self.center.detection_page.get_config().get("detection", {}),
             "pick_point": self.center.pick_page.get_config(),
+            "paths":     self._state.applied_paths,
         })
 
     def _load_persisted_config(self) -> None:
@@ -927,6 +952,9 @@ class MainWindow(QMainWindow):
             self._state.update_detection({"detection": cfg["detection"]})
         if "pick_point" in cfg:
             self.center.pick_page.set_config(cfg["pick_point"])
+        if "paths" in cfg:
+            self._state.update_paths({"paths": cfg["paths"]})
+            self.center.setting_page.set_config({"paths": cfg["paths"]})
         self.log.push("마지막 적용 상태를 복원했습니다.", "INFO")
 
     # ── 종료 처리 ────────────────────────────────────────────────
