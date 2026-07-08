@@ -46,6 +46,10 @@ _PALETTE_BGR = np.array([
     [200, 200, 30],
 ], dtype=np.uint8)
 
+# PLY 채색용 RGB float 팔레트 + 배경색
+_PALETTE_RGB_FLOAT = _PALETTE_BGR[:, ::-1].astype(np.float64) / 255.0
+_BG_COLOR_RGB      = np.array([0.55, 0.55, 0.55], dtype=np.float64)
+
 # 높이포인트 전용 색상 (BGR Yellow)
 _HEIGHT_COLOR_BGR = (0, 255, 255)
 
@@ -235,6 +239,11 @@ class VisionEngine(QThread):
         dt_name    = datetime.now().strftime("%Y%m%d_%H%M%S")
         frame_name = f"result_{dt_name}"
 
+        # ① 원본 이미지 저장 (오버레이 없는 순수 intensity)
+        raw_path = out_dir / f"{frame_name}_raw.png"
+        cv2.imwrite(str(raw_path), bgr)
+        self._log(f"원본 PNG 저장: {raw_path.name}")
+
         # 미검출
         if not results:
             overlay_path = out_dir / f"{frame_name}_overlay.png"
@@ -311,6 +320,16 @@ class VisionEngine(QThread):
         )
         overlay_path = out_dir / f"{frame_name}_overlay.png"
         cv2.imwrite(str(overlay_path), overlay_f)
+
+        # ② ICP 결과 PLY 저장
+        # 배경(회색) + 인스턴스별 채색 씬 + CAD 정합 결과(녹색) + 픽포인트 구(빨간색)
+        ply_path = out_dir / f"{frame_name}_colored.ply"
+        self._save_icp_ply(
+            ply_path, o3d,
+            pcd_org, valid_mask, results,
+            final_list, cfg,
+        )
+        self._log(f"ICP PLY 저장: {ply_path.name}")
 
         # JSON 저장
         result_json = out_dir / f"{frame_name}_result.json"
@@ -490,6 +509,7 @@ class VisionEngine(QThread):
                 "pitch_deg": round(e[1], 4),
                 "yaw_deg":   round(e[2], 4),
             },
+            "transform_matrix": T.tolist(),   # PLY 저장용
         }
 
     @staticmethod
@@ -739,6 +759,105 @@ class VisionEngine(QThread):
             "z_neighbor_count": 0 if z_robust is None else 5,
             "z_is_fallback": z_robust is None,
         }
+
+    @staticmethod
+    def _save_icp_ply(ply_path, o3d, pcd_org, valid_mask, det_results,
+                      final_list, cfg) -> None:
+        """ICP 결과 통합 PLY 저장.
+
+        레이어 구성 (레퍼런스 6_Run_binpicking_TCP_UI 와 동일):
+          - 배경 포인트     : 회색  (RGB 0.55, 0.55, 0.55)
+          - 인스턴스 씬 PCD : 팔레트 색 (RTMDet 검출 순서)
+          - CAD 정합 결과   : 녹색  (RGB 0.1, 0.9, 0.3)
+          - 픽포인트 구     : 빨간색 (반지름 5mm, 500pts)
+          - 어프로치 벡터   : 파란색 (50pts, 길이 30mm)
+        """
+        H, W = pcd_org.shape[:2]
+
+        # ── 전체 valid 포인트 → 배경색으로 초기화 ────────────────
+        vr, vc   = np.where(valid_mask)
+        all_pts  = pcd_org[vr, vc]                         # (N, 3) mm
+        if len(all_pts) == 0:
+            return
+
+        colors  = np.tile(_BG_COLOR_RGB, (len(all_pts), 1))
+        lookup  = np.full((H, W), -1, dtype=np.int32)
+        lookup[vr, vc] = np.arange(len(vr))
+
+        # 인스턴스 마스크 영역 채색 (RTMDet 검출 순서)
+        for i, r in enumerate(det_results):
+            ir, ic = np.where(r.mask & valid_mask)
+            if len(ir):
+                colors[lookup[ir, ic]] = (
+                    _PALETTE_RGB_FLOAT[i % len(_PALETTE_RGB_FLOAT)]
+                )
+
+        combined = o3d.geometry.PointCloud()
+        combined.points = o3d.utility.Vector3dVector(all_pts / 1000.0)
+        combined.colors = o3d.utility.Vector3dVector(colors)
+
+        # ── ICP 성공 인스턴스별 CAD + 픽포인트 요소 추가 ─────────
+        # cad_pick_local: offset 미포함 순수 CAD 로컬 좌표 (동차, m 단위)
+        cad_pick_local = np.array(cfg.cad_pick_local, dtype=float)
+
+        for i, (r, info) in enumerate(final_list):
+            T    = np.array(info["pose"].get("transform_matrix",
+                                              np.eye(4).tolist()))
+            pick = info["pick_point"]
+
+            # CAD 정합 결과 (녹색)
+            try:
+                cad_pcd = VisionEngine._load_cad_as_pcd(
+                    o3d, cfg.cad_path, cfg.cad_sample_points,
+                    cfg.cad_axis_correction_deg,
+                )
+                cad_t = o3d.geometry.PointCloud()
+                cad_t.points = o3d.utility.Vector3dVector(
+                    np.asarray(cad_pcd.points)
+                )
+                cad_t.transform(T)
+                n_cad = len(np.asarray(cad_t.points))
+                cad_t.colors = o3d.utility.Vector3dVector(
+                    np.tile([0.1, 0.9, 0.3], (n_cad, 1))
+                )
+                combined = combined + cad_t
+            except Exception:
+                pass
+
+            # 픽포인트 구 (빨간색, 반지름 5mm)
+            # ★ offset·Z보정 없는 순수 ICP 픽포인트 = T @ cad_pick_local
+            #   → CAD 녹색 위치와 정확히 일치
+            wt_pick = T @ cad_pick_local          # (4,) 동차, m 단위
+            pm      = wt_pick[:3]                  # (3,) m 단위
+            sp   = o3d.geometry.TriangleMesh.create_sphere(radius=0.005)
+            sp.translate(pm)
+            sp.paint_uniform_color([1.0, 0.1, 0.1])
+            combined = combined + sp.sample_points_uniformly(500)
+
+            # 어프로치 벡터 (파란색, 길이 30mm)
+            deg  = pick["approach_deg"]
+            cr   = np.cos(np.radians(deg["roll_deg"]))
+            sr   = np.sin(np.radians(deg["roll_deg"]))
+            cp_  = np.cos(np.radians(deg["pitch_deg"]))
+            sp_  = np.sin(np.radians(deg["pitch_deg"]))
+            cy   = np.cos(np.radians(deg["yaw_deg"]))
+            sy   = np.sin(np.radians(deg["yaw_deg"]))
+            app  = np.array([
+                cr * sy * sp_ + sr * cy,
+                sr * sy - cr * cy * sp_,
+                cr * cp_,
+            ])
+            app = app / (np.linalg.norm(app) + 1e-9)
+            ap_pts = np.array([pm + t * app * 0.03
+                                for t in np.linspace(0, 1, 50)])
+            ap_pcd = o3d.geometry.PointCloud()
+            ap_pcd.points = o3d.utility.Vector3dVector(ap_pts)
+            ap_pcd.colors = o3d.utility.Vector3dVector(
+                np.tile([0.1, 0.3, 1.0], (50, 1))
+            )
+            combined = combined + ap_pcd
+
+        o3d.io.write_point_cloud(str(ply_path), combined, write_ascii=False)
 
     @staticmethod
     def _find_height_pixel(cx: int, cy: int,

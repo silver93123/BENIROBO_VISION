@@ -23,7 +23,7 @@ detection:
 paths:
   backend_root: /home/silver/binpicking_vision/BENIROBO
   log_dir: /home/silver/binpicking_vision/BENIROBO/data
-  out_dir: /home/silver/binpicking_vision/BENIROBO/data/captures/live/results
+  out_dir: /home/silver/binpicking_vision/BENIROBO/data
 pick_point:
   CAD_PICK_LOCAL:
   - -0.01306
@@ -32,5 +32,5 @@ pick_point:
   - 1.0
   PICK_OFFSET_X_MM: 0.0
   PICK_OFFSET_Y_MM: 0.0
-  PICK_OFFSET_Z_MM: 30.0
+  PICK_OFFSET_Z_MM: 0.0
   cad_path: /home/silver/binpicking_vision/BENIROBO/data/cad/bracket_v2.stl
