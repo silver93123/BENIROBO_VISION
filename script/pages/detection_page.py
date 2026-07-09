@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from PyQt6.QtCore    import Qt, pyqtSignal
 from PyQt6.QtWidgets import (
-    QComboBox, QDoubleSpinBox, QFileDialog, QFormLayout,
+    QCheckBox, QComboBox, QDoubleSpinBox, QFileDialog, QFormLayout,
     QGroupBox, QHBoxLayout, QLabel, QLineEdit,
     QScrollArea, QSpinBox, QVBoxLayout, QWidget,
 )
@@ -172,6 +172,24 @@ class DetectionPage(QWidget):
         ))
         bv.addWidget(grp_icp)
 
+        # ── 저장 옵션 ─────────────────────────────────────────────
+        grp_save = QGroupBox("저장 옵션")
+        grp_save.setStyleSheet(gs)
+        gsl = QFormLayout(grp_save)
+        gsl.setContentsMargins(16, 16, 16, 12)
+        gsl.setSpacing(10)
+        gsl.setLabelAlignment(Qt.AlignmentFlag.AlignRight)
+
+        self._save_pcd_chk = QCheckBox("프레임마다 PLY로 저장")
+        self._save_pcd_chk.setChecked(True)
+        self._save_pcd_chk.setStyleSheet(f"color:{TEXT_PRI}; font-size:11px;")
+        gsl.addRow(self._row_lbl("포인트클라우드"), self._save_pcd_chk)
+        gsl.addRow("", self._hint(
+            "검출 성공 시 *_colored.ply, 실패 시 *_point.ply로 저장됩니다. "
+            "끄면 두 경우 모두 저장하지 않습니다."
+        ))
+        bv.addWidget(grp_save)
+
         # ── TCP 설정 ──────────────────────────────────────────────
         grp_run = QGroupBox("실행 설정 (TCP)")
         grp_run.setStyleSheet(gs)
@@ -233,6 +251,7 @@ class DetectionPage(QWidget):
             "outlier_std_ratio":      self._outlier_std.value(),
             "xyz_max_mm":             self._xyz_max.value(),
             "max_icp_workers":        self._max_workers.value(),
+            "save_pointcloud":        self._save_pcd_chk.isChecked(),
             "tcp_host":               self._tcp_host.text(),
             "tcp_port":               self._tcp_port.value(),
         }}
@@ -253,6 +272,7 @@ class DetectionPage(QWidget):
         _s("outlier_std_ratio",      self._outlier_std.setValue)
         _s("xyz_max_mm",             self._xyz_max.setValue)
         _s("max_icp_workers",        self._max_workers.setValue)
+        _s("save_pointcloud",        self._save_pcd_chk.setChecked)
         _s("tcp_host",               self._tcp_host.setText)
         _s("tcp_port",               self._tcp_port.setValue)
 
@@ -287,6 +307,7 @@ class DetectionPage(QWidget):
         self._outlier_std.setValue(1.5)
         self._xyz_max.setValue(2000)
         self._max_workers.setValue(4)
+        self._save_pcd_chk.setChecked(True)
         self._tcp_host.setText("0.0.0.0")
         self._tcp_port.setValue(29999)
 

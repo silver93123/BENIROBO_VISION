@@ -717,6 +717,7 @@ class MainWindow(QMainWindow):
             icp_fitness_threshold   = det["icp_fitness_threshold"],
             xyz_max_m               = det["xyz_max_mm"] / 1000.0,
             max_icp_workers         = det.get("max_icp_workers", 4),
+            save_pointcloud         = det.get("save_pointcloud", True),
             cad_pick_local          = tuple(pick_cfg["CAD_PICK_LOCAL"]),
             pick_offset_mm          = (
                 pick_cfg["PICK_OFFSET_X_MM"],

@@ -1,9 +1,9 @@
 camera:
-  depth_max_mm: 5000
-  depth_min_mm: 500
-  exposure_us: 8000
-  model: Orbbec Femto Bolt
-  resolution: 640×576
+  depth_max_mm: 700
+  depth_min_mm: 300
+  exposure_us: 250
+  model: LUCID Helios2 (ToF)
+  resolution: 640×480
 detection:
   device: cuda:0
   icp_fitness_threshold: 0.5
@@ -11,9 +11,10 @@ detection:
   max_icp_workers: 4
   min_points_per_instance: 99
   outlier_nb_neighbors: 20
-  outlier_std_ratio: 1.5
+  outlier_std_ratio: 1.8
   rtmdet_checkpoint: /home/silver/binpicking_vision/BENIROBO/models/best_coco_bbox_mAP_epoch_50.pth
   rtmdet_config: /home/silver/binpicking_vision/BENIROBO/models/rtmdet-ins_bracket.py
+  save_pointcloud: true
   score_threshold: 0.3
   tcp_host: 0.0.0.0
   tcp_port: 29999

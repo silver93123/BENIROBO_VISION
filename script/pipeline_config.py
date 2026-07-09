@@ -43,6 +43,10 @@ class PipelineConfig:
     xyz_max_m:             float = 2.0    # 정합 결과 유효 범위 (m)
     cad_axis_correction_deg: tuple = (-90.0, 90.0, 90.0)
 
+    # ── 포인트클라우드 저장 여부 ──────────────────────────────────
+    # True면 매 프레임 PLY 저장 (검출 성공 시 *_colored.ply, 실패 시 *_point.ply)
+    save_pointcloud: bool = True
+
     # ── 픽포인트 ──────────────────────────────────────────────────
     # CAD 로컬좌표계, m 단위 동차좌표 [x, y, z, 1.0]
     cad_pick_local: tuple = (0.0, -0.100, 0.031, 1.0)

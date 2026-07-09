@@ -248,6 +248,12 @@ class VisionEngine(QThread):
         if not results:
             overlay_path = out_dir / f"{frame_name}_overlay.png"
             cv2.imwrite(str(overlay_path), overlay)
+
+            if cfg.save_pointcloud and pts_all.size:
+                point_path = out_dir / f"{frame_name}_point.ply"
+                self._save_plain_ply(point_path, o3d, pts_all)
+                self._log(f"포인트클라우드 저장: {point_path.name}")
+
             info = {
                 **info_base,
                 "status": "No detection", "det_ms": det_ms, "icp_ms": 0.0,
@@ -323,13 +329,14 @@ class VisionEngine(QThread):
 
         # ② ICP 결과 PLY 저장
         # 배경(회색) + 인스턴스별 채색 씬 + CAD 정합 결과(녹색) + 픽포인트 구(빨간색)
-        ply_path = out_dir / f"{frame_name}_colored.ply"
-        self._save_icp_ply(
-            ply_path, o3d,
-            pcd_org, valid_mask, results,
-            final_list, cfg,
-        )
-        self._log(f"ICP PLY 저장: {ply_path.name}")
+        if cfg.save_pointcloud:
+            ply_path = out_dir / f"{frame_name}_colored.ply"
+            self._save_icp_ply(
+                ply_path, o3d,
+                pcd_org, valid_mask, results,
+                final_list, cfg,
+            )
+            self._log(f"ICP PLY 저장: {ply_path.name}")
 
         # JSON 저장
         result_json = out_dir / f"{frame_name}_result.json"
@@ -759,6 +766,22 @@ class VisionEngine(QThread):
             "z_neighbor_count": 0 if z_robust is None else 5,
             "z_is_fallback": z_robust is None,
         }
+
+    @staticmethod
+    def _save_plain_ply(ply_path, o3d, pts_mm) -> None:
+        """미검출 프레임용 — 색 구분 없이 캡쳐된 포인트클라우드 그대로 저장.
+
+        _save_icp_ply와 동일한 배경색(RGB 0.55, 0.55, 0.55)을 사용해
+        컬러 PLY와 미검출 PLY를 함께 뷰어에서 봐도 톤이 어색하지 않도록 함.
+        """
+        if pts_mm is None or len(pts_mm) == 0:
+            return
+        pcd = o3d.geometry.PointCloud()
+        pcd.points = o3d.utility.Vector3dVector(np.asarray(pts_mm) / 1000.0)
+        pcd.colors = o3d.utility.Vector3dVector(
+            np.tile(_BG_COLOR_RGB, (len(pts_mm), 1))
+        )
+        o3d.io.write_point_cloud(str(ply_path), pcd, write_ascii=False)
 
     @staticmethod
     def _save_icp_ply(ply_path, o3d, pcd_org, valid_mask, det_results,
