@@ -59,6 +59,129 @@ _BRACKET_TRIS = [
 
 _N_CYL = 12
 
+# ── CAD 격자 포인트클라우드 재구성 설정 ──────────────────────────
+# vision_engine._load_cad_as_pcd() 와 동일한 방식(Poisson-disk → voxel
+# 다운샘플)을 사용해, Pick Point 미리보기가 실제 ICP 파이프라인이 보는
+# 포인트클라우드와 동일한 분포 형태(격자형)를 갖도록 맞춘다.
+# 목표 점 개수를 표면적 기반으로 역산해 voxel 크기를 정하므로, 물체
+# 크기와 무관하게 렌더링 성능이 일정하게 유지된다.
+_GRID_TARGET_POINTS = 3500   # 미리보기에 그릴 목표 점 개수 (기존 삼각형 상한 3000과 유사한 수준)
+_GRID_SAMPLE_MULT   = 8      # 목표 점 개수 대비 Poisson-disk 밀집 샘플 배수
+_GRID_MIN_SAMPLE    = 20_000
+
+
+def _grid_voxel_size(surface_area: float, target_points: int) -> float:
+    """표면적을 목표 점 개수로 나눠 격자 한 칸의 크기를 역산."""
+    area = surface_area if surface_area > 1e-9 else 1.0
+    return float((area / max(target_points, 1)) ** 0.5)
+
+
+def _mesh_to_grid_points(mesh, target_points: int = _GRID_TARGET_POINTS) -> np.ndarray:
+    """메시 표면을 균일 간격 격자 포인트클라우드로 재구성.
+
+    1) Poisson-disk 샘플링으로 표면 전역에 촘촘하고 고르게 점을 뿌린다.
+    2) voxel_down_sample 로 정육면체 격자에 스냅 → 격자형 분포 완성.
+       voxel 크기는 표면적 기준으로 계산해 목표 점 개수에 맞춘다.
+
+    decimation 정점을 그대로 찍던 기존 방식은 곡률이 큰 부분에 정점이
+    몰리고 평면부는 듬성듬성해져 비정형으로 보였는데, 이 방식은 표면
+    전체에 균일한 간격을 보장하면서 렌더링 부하도 목표치로 제어한다.
+    """
+    dense_n = max(target_points * _GRID_SAMPLE_MULT, _GRID_MIN_SAMPLE)
+    dense_pcd = mesh.sample_points_poisson_disk(dense_n)
+
+    try:
+        area = mesh.get_surface_area()
+    except Exception:
+        ext  = np.asarray(dense_pcd.get_axis_aligned_bounding_box().get_extent())
+        area = float(np.prod(ext[ext > 0])) if np.any(ext > 0) else 1.0
+    voxel_size = _grid_voxel_size(area, target_points)
+
+    grid_pcd = dense_pcd.voxel_down_sample(voxel_size)
+    pts = np.asarray(grid_pcd.points)
+    if len(pts) == 0:          # 극히 작은 메시 등 예외 상황 대비
+        pts = np.asarray(dense_pcd.points)
+    return pts
+
+
+def _pcd_to_grid_points(pcd, target_points: int = _GRID_TARGET_POINTS) -> np.ndarray:
+    """이미 포인트클라우드인 입력(.ply raw scan)을 동일한 방식으로 격자화."""
+    ext  = np.asarray(pcd.get_axis_aligned_bounding_box().get_extent())
+    # 표면적을 알 수 없으므로 바운딩박스 최대 두 변으로 근사
+    ext_sorted = np.sort(ext)[::-1]
+    area = float(ext_sorted[0] * ext_sorted[1]) if ext_sorted[1] > 0 else float(np.prod(ext[ext > 0]) or 1.0)
+    voxel_size = _grid_voxel_size(area, target_points)
+
+    grid_pcd = pcd.voxel_down_sample(voxel_size)
+    pts = np.asarray(grid_pcd.points)
+    if len(pts) == 0:
+        pts = np.asarray(pcd.points)
+    return pts
+
+
+_WIRE_MAX_TRIS         = 20_000   # 다이헤드럴 각도 계산 성능 상한 (초과 시에만 단순화)
+_WIRE_FEATURE_ANGLE_DEG = 15.0     # 이 각도 이상 꺾이는 엣지만 "모서리"로 인정
+
+
+def _feature_edges(verts_np: np.ndarray, tris_np: np.ndarray,
+                    angle_deg: float = _WIRE_FEATURE_ANGLE_DEG) -> list:
+    """실제 모서리(실루엣 경계 + 접힘선)만 남기고 평면 내부의 삼각분할
+    대각선은 걸러낸다.
+
+    메시의 모든 변을 그대로 그리면, 평평한 사각면 하나가 삼각형 여러
+    개로 쪼개져 있을 때 그 내부 대각선까지 전부 선으로 나와 지저분해
+    보인다 (스샷의 지그재그 패턴이 이 경우). 인접한 두 삼각형의 법선
+    사이 각도(다이헤드럴 각도)를 계산해서, 각도가 거의 0(같은 평면)인
+    변은 버리고 실제로 꺾이는 변이나 이웃 삼각형이 없는 경계 변만
+    남기면 CAD 뷰어처럼 깔끔한 윤곽선이 된다.
+    """
+    v0 = verts_np[tris_np[:, 0]]
+    v1 = verts_np[tris_np[:, 1]]
+    v2 = verts_np[tris_np[:, 2]]
+    normals = np.cross(v1 - v0, v2 - v0)
+    lens = np.linalg.norm(normals, axis=1, keepdims=True)
+    lens[lens < 1e-12] = 1.0
+    normals = normals / lens
+
+    edge_map: dict = {}
+    for ti, tri in enumerate(tris_np):
+        for a, b in ((tri[0], tri[1]), (tri[1], tri[2]), (tri[2], tri[0])):
+            key = (int(min(a, b)), int(max(a, b)))
+            edge_map.setdefault(key, []).append(ti)
+
+    cos_thresh = math.cos(math.radians(angle_deg))
+    edges = []
+    for key, tlist in edge_map.items():
+        if len(tlist) != 2:
+            edges.append(key)      # 이웃 삼각형이 1개(경계) 또는 3개 이상(비정상) → 항상 유지
+            continue
+        dot = float(np.clip(np.dot(normals[tlist[0]], normals[tlist[1]]), -1.0, 1.0))
+        if dot < cos_thresh:        # 두 면 사이 각도가 충분히 크면(실제 모서리) 유지
+            edges.append(key)
+    return edges
+
+
+def _mesh_wire_edges(mesh, max_tris: int = _WIRE_MAX_TRIS,
+                      angle_deg: float = _WIRE_FEATURE_ANGLE_DEG):
+    """물체 실루엣 + 접힘선만 남긴 깔끔한 윤곽선용 정점/엣지를 만든다."""
+    wire_mesh = mesh
+    if len(np.asarray(mesh.triangles)) > max_tris:
+        wire_mesh = mesh.simplify_quadric_decimation(max_tris)
+    verts_np = np.asarray(wire_mesh.vertices)
+    tris_np  = np.asarray(wire_mesh.triangles)
+    return verts_np, _feature_edges(verts_np, tris_np, angle_deg)
+
+
+def _pcd_wire_edges(pcd, max_tris: int = _WIRE_MAX_TRIS,
+                     angle_deg: float = _WIRE_FEATURE_ANGLE_DEG):
+    """포인트클라우드는 볼록껍질(convex hull)로 대략적인 외곽 윤곽선을 만든다."""
+    hull, _ = pcd.compute_convex_hull()
+    if len(np.asarray(hull.triangles)) > max_tris:
+        hull = hull.simplify_quadric_decimation(max_tris)
+    verts_np = np.asarray(hull.vertices)
+    tris_np  = np.asarray(hull.triangles)
+    return verts_np, _feature_edges(verts_np, tris_np, angle_deg)
+
 
 def _cyl_geometry():
     verts = (
@@ -117,7 +240,7 @@ class ModelViewer(QWidget):
         2. Painter's Algorithm — 삼각형 Z 평균 정렬 후 뒤부터 페인팅
         3. Lambert shading     — dot(법선, 광원) 으로 밝기 계산
         4. 와이어프레임 오버레이
-        5. 십자선 + 화면 고정 XYZ 축
+        5. 십자선 + 우측 하단 XYZ 축 (위치 고정, 방향은 물체와 함께 회전)
 
     Signals:
         vertex_picked (float, float, float): 클릭한 꼭짓점의 실제 좌표 (m)
@@ -143,6 +266,7 @@ class ModelViewer(QWidget):
         self._rz = 0.0
         self._picked_idx:    int          = -1
         self._pick_pos_norm: tuple | None = None
+        self._wire_vertex_count: int      = 0
 
     # ── 공개 인터페이스 ──────────────────────────────────────────
 
@@ -153,6 +277,7 @@ class ModelViewer(QWidget):
         tris: list,
         scale_norm: float,
         unit_to_m: float = 1.0,
+        wire_vertex_count: int = 0,
     ) -> None:
         self._verts_norm = [
             (x / scale_norm, y / scale_norm, z / scale_norm)
@@ -162,6 +287,10 @@ class ModelViewer(QWidget):
         self._tris       = list(tris)
         self._scale_norm = scale_norm
         self._unit_to_m  = unit_to_m
+        # verts_real 앞부분 wire_vertex_count개는 윤곽선 전용 정점(외곽선을
+        # 그리기 위한 저해상도 메시 정점)이라, 점구름 점으로는 중복해서
+        # 찍지 않는다. (0이면 기존 프리셋 도형처럼 전부 점으로 표시)
+        self._wire_vertex_count = wire_vertex_count
         self._picked_idx    = -1
         self._pick_pos_norm = None
         self.update()
@@ -287,26 +416,46 @@ class ModelViewer(QWidget):
             for i, j in self._edges:
                 p.drawLine(int(pts[i][0]), int(pts[i][1]),
                            int(pts[j][0]), int(pts[j][1]))
-        else:
-            # 와이어프레임 전용
-            for z, i, j in sorted(
-                [((pts[i][2]+pts[j][2])/2, i, j) for i, j in self._edges]
-            ):
-                alpha = int(max(60, min(220, 140 + z * 40)))
-                pen   = QPen(QColor(40, 120, 200, alpha), 1.5)
-                pen.setCapStyle(Qt.PenCapStyle.RoundCap)
-                p.setPen(pen)
-                p.drawLine(int(pts[i][0]), int(pts[i][1]),
-                           int(pts[j][0]), int(pts[j][1]))
 
-        # ── 꼭짓점 점 ────────────────────────────────────────────
-        p.setPen(Qt.PenStyle.NoPen)
-        r = 3 if self._tris else 4
-        for i, (sx, sy, _) in enumerate(pts):
-            if i == self._picked_idx:
-                continue
-            p.setBrush(QColor(255, 220, 50, 200))
-            p.drawEllipse(int(sx)-r, int(sy)-r, r*2, r*2)
+        if self._tris:
+            # ── 꼭짓점 점 (프리셋 더미 도형 — 면이 이미 불투명하게 채워져 있음) ──
+            p.setPen(Qt.PenStyle.NoPen)
+            for i, (sx, sy, _) in enumerate(pts):
+                if i == self._picked_idx:
+                    continue
+                p.setBrush(QColor(255, 220, 50, 200))
+                p.drawEllipse(int(sx)-3, int(sy)-3, 6, 6)
+        else:
+            # ── 점 + 윤곽선을 깊이순으로 함께 그려 뒷면이 비치지 않게 함 ──
+            # 점을 먼저 다 그리고 선을 나중에 그리면(혹은 그 반대로 하면)
+            # 뒷면 형상이 항상 앞면 위로 겹쳐 보이는 "투시" 현상이 생긴다.
+            # 점과 엣지를 하나의 목록으로 합쳐 깊이순(먼 것→가까운 것)으로
+            # 정렬한 뒤, 완전 불투명 색으로 그리면 가까운 쪽이 먼 쪽을
+            # 제대로 덮어써서 뒷면이 비치지 않는다.
+            draw_items = []   # (-깊이, 종류, 데이터)
+            for i, (sx, sy, sz) in enumerate(pts):
+                if i == self._picked_idx or i < self._wire_vertex_count:
+                    continue
+                draw_items.append((-sz, 0, (sx, sy)))
+            for i, j in self._edges:
+                z = (pts[i][2] + pts[j][2]) / 2
+                draw_items.append((-z, 1, (i, j)))
+            draw_items.sort(key=lambda it: it[0])
+
+            r = 4
+            for _, kind, data in draw_items:
+                if kind == 0:
+                    sx, sy = data
+                    p.setPen(Qt.PenStyle.NoPen)
+                    p.setBrush(QColor(255, 220, 50, 255))   # 완전 불투명
+                    p.drawEllipse(int(sx)-r, int(sy)-r, r*2, r*2)
+                else:
+                    i, j = data
+                    pen = QPen(QColor(20, 60, 140, 255), 2.4)  # 완전 불투명
+                    pen.setCapStyle(Qt.PenCapStyle.RoundCap)
+                    p.setPen(pen)
+                    p.drawLine(int(pts[i][0]), int(pts[i][1]),
+                               int(pts[j][0]), int(pts[j][1]))
 
         # ── 십자선 ───────────────────────────────────────────────
         if self._picked_idx >= 0:
@@ -317,7 +466,7 @@ class ModelViewer(QWidget):
                           scale, cx, cy)
             self._draw_crosshair(p, int(pp[0][0]), int(pp[0][1]))
 
-        # ── 화면 고정 XYZ 축 ────────────────────────────────────
+        # ── 우측 하단 XYZ 축 (위치 고정 · 방향은 물체 회전에 따라감) ──
         self._draw_axes_fixed(p, W-62, H-62, 44)
 
         # ── 가이드 텍스트 ────────────────────────────────────────
@@ -350,15 +499,21 @@ class ModelViewer(QWidget):
         p.drawText(sx+r+4, sy-4, "Pick")
 
     def _draw_axes_fixed(self, p: QPainter, ox, oy, length) -> None:
-        dirs   = {"X": (1.0, 0.0), "Y": (0.0, -1.0), "Z": (-0.6, 0.6)}
-        colors = {
-            "X": QColor(220, 60, 60),
-            "Y": QColor(60, 180, 60),
-            "Z": QColor(60, 120, 220),
+        """위치는 화면 우측 하단에 고정하되, 방향은 물체와 같은 회전을
+        적용해서 지금 보고 있는 물체의 X/Y/Z가 어느 쪽인지 알 수 있게 한다.
+        """
+        proj = _project(
+            [(0, 0, 0), (1, 0, 0), (0, 1, 0), (0, 0, 1)],
+            self._rx, self._ry, self._rz, length, 0.0, 0.0,
+        )
+        o = proj[0]
+        axes = {
+            "X": (proj[1], QColor(220, 60, 60)),
+            "Y": (proj[2], QColor(60, 180, 60)),
+            "Z": (proj[3], QColor(60, 120, 220)),
         }
-        for lbl, (dx, dy) in dirs.items():
-            col = colors[lbl]
-            ex, ey = ox + dx * length, oy + dy * length
+        for lbl, (pt, col) in axes.items():
+            ex, ey = ox + (pt[0] - o[0]), oy + (pt[1] - o[1])
             pen = QPen(col, 2)
             pen.setCapStyle(Qt.PenCapStyle.RoundCap)
             p.setPen(pen)
@@ -413,6 +568,7 @@ class PickPointPage(QWidget):
         self._raw_tris:  list  = []
         self._raw_scale: float = 1.0
         self._raw_unit:  float = 1.0
+        self._raw_wire_count: int = 0
         self.cad_path: str | None = None
 
         panel  = QScrollArea()
@@ -729,68 +885,60 @@ class PickPointPage(QWidget):
 
             if geo_type == "mesh":
                 verts_np = np.asarray(mesh.vertices)
-                tris_np  = np.asarray(mesh.triangles)
                 if len(verts_np) == 0:
                     raise ValueError("꼭짓점이 없습니다.")
-                center    = verts_np.mean(axis=0)
-                verts_c   = verts_np - center
-                scale_norm = float(np.abs(verts_c).max()) or 1.0
+                center     = verts_np.mean(axis=0)
+                scale_norm = float(np.abs(verts_np - center).max()) or 1.0
 
-                MAX_TRIS = 3000
-                if len(tris_np) > MAX_TRIS:
-                    ratio  = MAX_TRIS / len(tris_np)
-                    mesh_s = mesh.simplify_quadric_decimation(
-                        int(len(tris_np) * ratio)
-                    )
-                    verts_np  = np.asarray(mesh_s.vertices)
-                    tris_np   = np.asarray(mesh_s.triangles)
-                    center    = verts_np.mean(axis=0)
-                    verts_c   = verts_np - center
-                    scale_norm = float(np.abs(verts_c).max()) or 1.0
+                # 균일 격자 포인트클라우드로 재구성 (실제 ICP 파이프라인과 동일 방식)
+                grid_pts   = _mesh_to_grid_points(mesh)
+                grid_pts_c = grid_pts - center
 
-                edge_set = set()
-                for tri in tris_np:
-                    for a, b in [(tri[0],tri[1]),(tri[1],tri[2]),(tri[2],tri[0])]:
-                        edge_set.add((min(a,b), max(a,b)))
-                edges      = list(edge_set)
-                verts_real = [tuple(v) for v in verts_c]
-                tris_list  = [tuple(t) for t in tris_np]
+                # 저해상도 와이어프레임으로 윤곽선 추가 (색만 있으면 실루엣이 안 보이므로)
+                wire_verts_np, wire_edges = _mesh_wire_edges(mesh)
+                wire_verts_c = wire_verts_np - center
+                wire_count   = len(wire_verts_c)
+
+                verts_real = [tuple(v) for v in wire_verts_c] + [tuple(v) for v in grid_pts_c]
+                edges      = wire_edges   # wire 정점이 배열 앞부분이므로 인덱스 그대로 사용
+                tris_list  = []           # 삼각형 채우기 없음 → 점 + 윤곽선만 렌더링
                 size_mm    = scale_norm * unit_to_m * 1000
-                info = (f"메시  꼭짓점 {len(verts_real):,}  삼각형 {len(tris_list):,}"
-                        f"  |  최대 반경 {size_mm:.1f} mm")
+                info = (f"격자 포인트 {len(grid_pts_c):,}개 + 윤곽선 {wire_count:,}점"
+                        f"  (원본 정점 {len(verts_np):,})  |  최대 반경 {size_mm:.1f} mm")
             else:
-                pts_np    = np.asarray(pcd.points)
+                pts_np = np.asarray(pcd.points)
                 if len(pts_np) == 0:
                     raise ValueError("포인트가 없습니다.")
-                center    = pts_np.mean(axis=0)
-                pts_c     = pts_np - center
-                scale_norm = float(np.abs(pts_c).max()) or 1.0
-                pcd_n     = o3d.geometry.PointCloud()
-                pcd_n.points = o3d.utility.Vector3dVector(pts_c)
-                hull, _   = pcd_n.compute_convex_hull()
-                verts_np2 = np.asarray(hull.vertices)
-                tris_np2  = np.asarray(hull.triangles)
-                edge_set  = set()
-                for tri in tris_np2:
-                    for a, b in [(tri[0],tri[1]),(tri[1],tri[2]),(tri[2],tri[0])]:
-                        edge_set.add((min(a,b), max(a,b)))
-                edges      = list(edge_set)
-                verts_real = [tuple(v) for v in verts_np2]
-                tris_list  = [tuple(t) for t in tris_np2]
+                center     = pts_np.mean(axis=0)
+                scale_norm = float(np.abs(pts_np - center).max()) or 1.0
+
+                pcd_n = o3d.geometry.PointCloud()
+                pcd_n.points = o3d.utility.Vector3dVector(pts_np - center)
+                grid_pts_c = _pcd_to_grid_points(pcd_n)
+
+                # 포인트클라우드는 볼록껍질로 대략적인 윤곽선을 만들어 겹쳐 그린다
+                wire_verts_np, wire_edges = _pcd_wire_edges(pcd_n)
+                wire_count = len(wire_verts_np)
+
+                verts_real = [tuple(v) for v in wire_verts_np] + [tuple(v) for v in grid_pts_c]
+                edges      = wire_edges
+                tris_list  = []
                 size_mm    = scale_norm * unit_to_m * 1000
-                info = (f"포인트클라우드 → 볼록껍질  꼭짓점 {len(verts_real)}"
-                        f"  |  최대 반경 {size_mm:.1f} mm")
+                info = (f"격자 포인트 {len(grid_pts_c):,}개 + 윤곽선(볼록껍질) {wire_count:,}점"
+                        f"  (원본 포인트 {len(pts_np):,})  |  최대 반경 {size_mm:.1f} mm")
 
             self._raw_verts = verts_real
             self._raw_edges = edges
             self._raw_tris  = tris_list
             self._raw_scale = scale_norm
             self._raw_unit  = unit_to_m
+            self._raw_wire_count = wire_count
             self.cad_path   = path
 
             remapped = self._remap_verts(verts_real)
             self.viewer.set_shape_real(
-                remapped, edges, tris_list, scale_norm, unit_to_m
+                remapped, edges, tris_list, scale_norm, unit_to_m,
+                wire_vertex_count=wire_count,
             )
             self._cad_lbl.setText(f"파일: {fname}  [{unit_text[:2].strip()}]")
             self._status_lbl.setText(info + "  ·  꼭짓점 클릭으로 픽포인트 지정")
@@ -811,6 +959,7 @@ class PickPointPage(QWidget):
         self.viewer.set_shape_real(
             remapped, self._raw_edges, self._raw_tris,
             self._raw_scale, self._raw_unit,
+            wire_vertex_count=self._raw_wire_count,
         )
 
     def _remap_verts(self, verts: list) -> list:
